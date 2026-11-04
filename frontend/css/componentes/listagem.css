@@ -1,0 +1,795 @@
+/* =======================================================================
+   listagem.css — Componente compartilhado (home do cidadão E do atendente)
+   ======================================================================= */
+
+.conteudo {
+    padding: 28px 32px 60px;
+    font-family: var(--fonte-texto);
+}
+
+.cabecalho h1 {
+    font-family: var(--fonte-titulo);
+    font-size: var(--fonte-tamanho-heading-sm);
+    color: var(--texto-principal);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.cabecalho p {
+    color: var(--texto-suave);
+    margin-top: 4px;
+}
+
+/* ---------- Resumo (cards clicáveis) ---------- */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 20px 0 24px;
+}
+
+.resumo-card {
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--fundo-conteudo);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--sombra-card);
+    transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+.resumo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .10);
+}
+
+.resumo-card:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+}
+
+.resumo-card.ativo {
+    border-color: var(--azul-arquip);
+    box-shadow: 0 0 0 2px var(--tom-azul-100);
+}
+
+.resumo-icone {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.resumo-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.resumo-valor {
+    font-family: var(--fonte-titulo);
+    font-size: var(--fonte-tamanho-subtitulo);
+    color: var(--texto-principal);
+    line-height: 1;
+}
+
+.resumo-rotulo {
+    font-family: var(--fonte-lista);
+    font-size: var(--fonte-tamanho-caption);
+    color: var(--texto-suave);
+    margin-top: 4px;
+}
+
+.resumo-azul .resumo-icone {
+    background: var(--tom-azul-100);
+    color: var(--azul-contorno);
+}
+
+.resumo-cinza .resumo-icone {
+    background: var(--fundo-secao);
+    color: var(--texto-suave);
+}
+
+.resumo-ambar .resumo-icone {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.resumo-verde .resumo-icone {
+    background: #dcfce7;
+    color: var(--verde-sucesso);
+}
+
+.resumo-vermelho .resumo-icone {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* TODO: token vermelho no DS */
+
+/* ---------- Painel + tabela ---------- */
+.painel-tickets {
+    background: var(--fundo-conteudo);
+    border: 1px solid var(--borda-suave);
+    border-radius: 14px;
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+}
+
+.painel-filtros {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.pessoa-voce {
+    font-family: var(--fonte-apoio);
+}
+
+.pessoa-dono {
+    color: var(--verde-agua);
+}
+
+.pessoa-atendente {
+    color: var(--azul-arquip);
+}
+
+.chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    border: 1px solid var(--borda-suave);
+    background: var(--fundo-conteudo);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: var(--fonte-apoio);
+    font-size: .85rem;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    transition: border-color var(--transicao-padrao), background var(--transicao-padrao);
+}
+
+.chip:hover {
+    border-color: var(--azul-arquip);
+}
+
+.chip.ativo {
+    background: var(--tom-azul-100);
+    border-color: var(--azul-arquip);
+    color: var(--azul-contorno);
+}
+
+.tabela-tickets {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tabela-tickets thead th {
+    text-align: left;
+    padding: 12px 16px;
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texto-suave);
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.tabela-tickets tbody td {
+    padding: 14px 16px;
+    height: 68px;
+    border-bottom: 1px solid var(--borda-suave);
+    vertical-align: middle;
+}
+
+.tabela-tickets tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.linha-ticket {
+    cursor: pointer;
+    transition: background var(--transicao-padrao);
+}
+
+.linha-ticket:hover {
+    background: var(--fundo-secao);
+}
+
+.col-id {
+    font-family: var(--fonte-lista);
+    color: var(--texto-suave);
+    font-size: var(--fonte-tamanho-secundario);
+    white-space: nowrap;
+}
+
+.col-titulo strong {
+    display: block;
+    font-family: var(--fonte-apoio);
+    color: var(--texto-principal);
+}
+
+.col-assunto {
+    color: var(--texto-secundario);
+    font-size: var(--fonte-tamanho-secundario);
+}
+
+.col-pessoa {
+    color: var(--texto-secundario);
+    font-size: var(--fonte-tamanho-secundario);
+    white-space: nowrap;
+}
+
+.col-data {
+    color: var(--texto-secundario);
+    font-size: var(--fonte-tamanho-secundario);
+    white-space: nowrap;
+}
+
+.col-acoes {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.btn-acao {
+    border: none;
+    background: none;
+    color: var(--texto-suave);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.btn-acao:hover {
+    background: var(--fundo-secao);
+    color: var(--azul-arquip);
+}
+
+/* ===== Layout com fila (compartilhado: cidadão E atendente) ===== */
+.home-layout {
+    display: block;
+}
+
+/* qualquer página que tenha a fila reserva espaço à direita (page-agnóstico via :has) */
+.app-conteudo:has(.fila-analise) {
+    margin-right: 340px;
+}
+
+.painel-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.disponibilidade {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.disponibilidade span {
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-caption);
+    color: var(--texto-suave);
+}
+
+.disponibilidade select {
+    padding: 8px 12px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: var(--fonte-tamanho-secundario);
+    background: var(--fundo-conteudo);
+    color: var(--texto-principal);
+    cursor: pointer;
+}
+
+.disponibilidade select:focus {
+    outline: none;
+    border-color: var(--azul-arquip);
+}
+
+.btn-assumir {
+    border: none;
+    background: var(--azul-arquip);
+    color: var(--texto-sobre-escuro);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-secundario);
+    cursor: pointer;
+    transition: background var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+.btn-assumir:hover {
+    background: var(--azul-contorno);
+    transform: translateY(-1px);
+}
+
+/* fila de análise (painel fixo à direita + esteira) */
+.fila-analise {
+    position: fixed;
+    top: var(--altura-header, 64px);
+    right: 0;
+    width: 320px;
+    height: calc(100vh - var(--altura-header, 64px));
+    overflow: hidden;
+    background: var(--fundo-secao);
+    border-left: 1px solid var(--borda-suave);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes esteira {
+    from {
+        background-position: center 0;
+    }
+
+    to {
+        background-position: center 32px;
+    }
+}
+
+.fila-conteudo {
+    position: relative;
+    z-index: 1;
+    padding: 20px 18px;
+    flex: 1;
+}
+
+.fila-cabecalho {
+    margin-bottom: 16px;
+}
+
+.fila-cabecalho h2 {
+    font-family: var(--fonte-subtitulo);
+    font-size: var(--fonte-tamanho-subtitulo);
+    color: var(--texto-principal);
+    margin: 0;
+}
+
+.fila-legenda {
+    font-family: var(--fonte-texto);
+    font-size: var(--fonte-tamanho-caption);
+    color: var(--texto-suave);
+}
+
+.fila-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fila-card {
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--fundo-conteudo);
+    border: 1px solid var(--borda-suave);
+    border-left: 4px solid var(--azul-arquip);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(8, 129, 200, 0.14);
+    transition: transform var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.fila-card:hover {
+    transform: translateX(-3px);
+    box-shadow: 0 6px 18px rgba(8, 129, 200, 0.28);
+}
+
+.fila-card strong {
+    display: block;
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-secundario);
+    color: var(--texto-principal);
+}
+
+.fila-card-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: var(--fonte-tamanho-micro);
+    color: var(--texto-suave);
+}
+
+.fila-vazia {
+    color: var(--texto-suave);
+    font-size: var(--fonte-tamanho-secundario);
+    text-align: center;
+    padding: 24px 0;
+}
+
+@media (max-width: 1024px) {
+    .app-conteudo:has(.fila-analise) {
+        margin-right: 0;
+    }
+
+    .fila-analise {
+        position: static;
+        width: auto;
+        height: auto;
+        min-height: 300px;
+        margin-top: 20px;
+        border-left: none;
+    }
+}
+
+/* accent por estado (usado na home do cidadão) */
+.linha-ticket td:first-child {
+    border-left: 3px solid transparent;
+}
+
+.linha-ticket.ticket-atribuido td:first-child {
+    border-left-color: var(--verde-ambiente);
+}
+
+@keyframes pulsar-accent {
+
+    0%,
+    100% {
+        border-left-color: var(--azul-arquip);
+    }
+
+    50% {
+        border-left-color: var(--tom-azul-200);
+    }
+}
+
+.linha-ticket.ticket-novo td:first-child {
+    animation: pulsar-accent 2s ease-in-out infinite;
+}
+
+.estado {
+    color: var(--texto-suave);
+    text-align: center;
+    padding: 24px;
+}
+
+/* ---------- Gangorra ---------- */
+.ticket-vez {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-micro);
+}
+
+.ticket-vez.vez-voce {
+    background: var(--tom-azul-100);
+    color: var(--azul-contorno);
+}
+
+.ticket-vez.vez-atendente {
+    background: var(--fundo-secao);
+    color: var(--texto-suave);
+}
+
+/* ---------- Selos ---------- */
+.badge-azul {
+    background: var(--tom-azul-100);
+    color: var(--azul-arquip);
+}
+
+.badge-ambar {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-verde {
+    background: #dcfce7;
+    color: var(--verde-sucesso);
+}
+
+.badge-cinza {
+    background: var(--fundo-secao);
+    color: var(--texto-suave);
+}
+
+.badge-vermelho {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ===== Núcleos / equipes (compartilhado entre /nucleos e /servidores) ===== */
+.secao-titulo {
+    font-family: var(--fonte-subtitulo);
+    font-size: var(--fonte-tamanho-subtitulo);
+    color: var(--texto-principal);
+    margin: 24px 0 14px;
+}
+
+.nucleos-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.nucleo-card {
+    background: var(--fundo-conteudo);
+    border: 1px solid var(--borda-suave);
+    border-left: 4px solid var(--azul-arquip);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--sombra-card);
+    transition: transform var(--transicao-padrao), box-shadow var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.nucleo-card[role="button"] {
+    cursor: pointer;
+}
+
+.nucleo-card[role="button"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 7, 45, .12);
+}
+
+.nucleo-card.inativo {
+    opacity: 0.6;
+    border-left-color: var(--tom-neutro-300);
+}
+
+.nucleo-card.destaque {
+    border-color: var(--azul-arquip);
+    box-shadow: 0 0 0 2px var(--tom-azul-100);
+}
+
+.nucleo-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.nucleo-titulo {
+    display: flex;
+    flex-direction: column;
+}
+
+.nucleo-titulo strong {
+    font-family: var(--fonte-subtitulo);
+    font-size: 16px;
+    color: var(--texto-principal);
+}
+
+.nucleo-titulo span {
+    font-size: var(--fonte-tamanho-caption);
+    color: var(--texto-suave);
+}
+
+.nucleo-servidores {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nucleo-servidores li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--borda-suave);
+    font-family: var(--fonte-lista);
+    font-size: var(--fonte-tamanho-secundario);
+    color: var(--texto-secundario);
+}
+
+.nucleo-servidores li:last-child {
+    border-bottom: none;
+}
+
+.nucleo-servidores .vazio {
+    color: var(--texto-suave);
+    font-style: italic;
+    border: none;
+}
+
+.nucleo-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-caption);
+    color: var(--azul-arquip);
+}
+
+.papel {
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-micro);
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.papel-titular {
+    background: var(--tom-azul-100);
+    color: var(--azul-contorno);
+}
+
+.papel-suplente {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.papel-atendente {
+    background: var(--fundo-secao);
+    color: var(--texto-suave);
+}
+
+/* ============================================================
+   SocketTicket — chegada suave de tickets
+   Adicione ao FINAL de listagem.css
+   ============================================================ */
+
+   @keyframes ticketBrotando {
+    0% {
+      opacity: 0;
+      transform: translateY(-8px) scale(.992);
+      background-color: var(--tom-azul-100);
+    }
+  
+    65% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      background-color: var(--tom-azul-100);
+    }
+  
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      background-color: transparent;
+    }
+  }
+  
+  .linha-ticket.ticket-brotando > td {
+    animation:
+      ticketBrotando
+      780ms
+      ease-out
+      both;
+  }
+  
+  .fila-card.ticket-brotando {
+    animation:
+      ticketBrotando
+      780ms
+      ease-out
+      both;
+  }
+  
+  @media (
+    prefers-reduced-motion:
+    reduce
+  ) {
+    .linha-ticket.ticket-brotando > td,
+    .fila-card.ticket-brotando {
+      animation: none;
+    }
+  }
+  
+/* ============================================================
+   Ajustes para o Modo Escuro
+   ============================================================ */
+
+[data-bs-theme="dark"] .ticket-vez.vez-voce {
+  background-color: rgba(13, 110, 253, 0.2) !important;
+  color: #9ec5fe !important;
+  border: 1px solid rgba(13, 110, 253, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .ticket-vez.vez-atendente {
+  background-color: rgba(108, 117, 125, 0.2) !important;
+  color: #a7acb1 !important;
+  border: 1px solid rgba(108, 117, 125, 0.4) !important;
+}
+
+/* Badges / Selos coloridos elegantes no modo escuro */
+[data-bs-theme="dark"] .badge-azul {
+  background-color: rgba(13, 110, 253, 0.2) !important;
+  color: #9ec5fe !important;
+  border: 1px solid rgba(13, 110, 253, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .badge-ambar {
+  background-color: rgba(255, 193, 7, 0.2) !important;
+  color: #ffda6a !important;
+  border: 1px solid rgba(255, 193, 7, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .badge-verde {
+  background-color: rgba(25, 135, 84, 0.2) !important;
+  color: #75b798 !important;
+  border: 1px solid rgba(25, 135, 84, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .badge-cinza {
+  background-color: rgba(108, 117, 125, 0.2) !important;
+  color: #a7acb1 !important;
+  border: 1px solid rgba(108, 117, 125, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .badge-vermelho {
+  background-color: rgba(220, 53, 69, 0.2) !important;
+  color: #ea868f !important;
+  border: 1px solid rgba(220, 53, 69, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .papel-titular {
+  background-color: rgba(13, 110, 253, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid #0d6efd !important;
+}
+
+
+/* Ícones de resumo elegantes no modo escuro */
+[data-bs-theme="dark"] .resumo-azul .resumo-icone {
+  background-color: rgba(13, 110, 253, 0.2) !important;
+  color: #9ec5fe !important;
+  border: 1px solid rgba(13, 110, 253, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .resumo-cinza .resumo-icone {
+  background-color: rgba(108, 117, 125, 0.2) !important;
+  color: #a7acb1 !important;
+  border: 1px solid rgba(108, 117, 125, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .resumo-ambar .resumo-icone {
+  background-color: rgba(255, 193, 7, 0.2) !important;
+  color: #ffda6a !important;
+  border: 1px solid rgba(255, 193, 7, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .resumo-verde .resumo-icone {
+  background-color: rgba(25, 135, 84, 0.2) !important;
+  color: #75b798 !important;
+  border: 1px solid rgba(25, 135, 84, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .resumo-vermelho .resumo-icone {
+  background-color: rgba(220, 53, 69, 0.2) !important;
+  color: #ea868f !important;
+  border: 1px solid rgba(220, 53, 69, 0.4) !important;
+}
+
+/* TODO: token vermelho */
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+    .resumo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .col-assunto,
+    .col-pessoa {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+}

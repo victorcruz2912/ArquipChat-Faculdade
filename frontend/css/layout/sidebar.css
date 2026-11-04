@@ -1,0 +1,501 @@
+/* ============================================================
+   sidebar.css — Barra lateral (Arquip Design) — Unificado & Completo
+   ============================================================ */
+
+:root {
+    --largura-sidebar-recolhida: 68px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--largura-sidebar, 230px);
+    height: 100vh;
+    padding: 18px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--azul-arquip, #0077cc);
+    color: var(--texto-sobre-escuro, #ffffff);
+    z-index: 50;
+    transition: width var(--transicao-padrao, 0.3s ease), padding var(--transicao-padrao, 0.3s ease);
+    overflow: hidden;
+}
+
+/* O conteúdo acompanha a sidebar ao recolher */
+.app-conteudo {
+    transition: margin-left var(--transicao-padrao, 0.3s ease);
+}
+
+/* ---------- Marca (brasão) ---------- */
+.sidebar-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.sidebar-marca:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.sidebar-brasao {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sidebar-brasao-fallback {
+    font-size: 34px;
+    color: var(--texto-sobre-escuro, #ffffff);
+    flex-shrink: 0;
+}
+
+.sidebar-marca-texto {
+    font-family: var(--fonte-subtitulo);
+    font-size: 22px;
+    line-height: 1.25;
+    color: #ffffff;
+    /* "Arquip" fica branco */
+    white-space: nowrap;
+}
+
+/* Tom de azul específico para a palavra "Chat" */
+.sidebar-marca-texto .texto-chat {
+    color: #38bdf8;
+}
+
+/* ---------- Botão Fila de Atendimento (Estilo Card Branco) ---------- */
+.sidebar-fila {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: 44px;
+    margin-top: 22px;
+    padding: 0 14px;
+    background: #ffffff;
+    color: var(--azul-arquip, #0077cc);
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: var(--fonte-apoio, sans-serif);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform var(--transicao-padrao, 0.3s ease), box-shadow var(--transicao-padrao, 0.3s ease);
+}
+
+.sidebar-fila:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-fila i,
+.sidebar-fila span {
+    color: var(--azul-arquip, #0077cc);
+}
+
+.sidebar-fila i {
+    font-size: 16px;
+}
+
+/* ---------- Navegação ---------- */
+.sidebar-titulo {
+    margin: 24px 0 8px;
+    padding: 0 10px;
+    font-family: var(--fonte-apoio, sans-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: var(--fonte-lista, sans-serif);
+    font-size: 13.5px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.85);
+    transition: background var(--transicao-padrao, 0.3s ease), color var(--transicao-padrao, 0.3s ease), transform var(--transicao-padrao, 0.3s ease);
+}
+
+.sidebar-link i {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--texto-sobre-escuro, #ffffff);
+    font-weight: 500;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--texto-sobre-escuro, #ffffff);
+    transform: translateX(2px);
+}
+
+/* ---------- Footer + botão recolher ---------- */
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-left: -14px;
+    margin-right: -14px;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.sidebar-recolher {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: var(--fonte-lista, sans-serif);
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--transicao-padrao, 0.3s ease), color var(--transicao-padrao, 0.3s ease);
+}
+
+.sidebar-recolher:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--texto-sobre-escuro, #ffffff);
+}
+
+.sidebar-recolher i {
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: transform var(--transicao-padrao, 0.3s ease);
+}
+
+/* ==============================================================
+   sidebarTicket — Ajustes visuais específicos da tela de atendimento
+   ============================================================== */
+
+/* Botão "Voltar" em destaque no topo */
+.sidebar-ticket .voltar-ticket {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    margin-top: 18px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    color: var(--texto-sobre-escuro, #ffffff);
+    text-decoration: none;
+    font-family: var(--fonte-apoio, sans-serif);
+    font-size: 13.5px;
+    white-space: nowrap;
+    transition: background var(--transicao-padrao, 0.3s ease), transform var(--transicao-padrao, 0.3s ease);
+}
+
+.sidebar-ticket .voltar-ticket:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-2px);
+    color: #ffffff;
+}
+
+.sidebar-ticket .voltar-ticket i {
+    font-size: 16px;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Resumo compacto lateral (nº + status) */
+.ticket-resumo-lateral {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+}
+
+.resumo-lateral-num {
+    font-family: var(--fonte-subtitulo, sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-sobre-escuro, #ffffff);
+}
+
+/* Reset para os botões da barra de ações funcionarem igual aos links */
+.sidebar-ticket .sidebar-link {
+    width: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* ============================================================
+   ESTADO RECOLHIDO (classe .menu-recolhido no <body>)
+   ============================================================ */
+body.menu-recolhido .sidebar {
+    width: var(--largura-sidebar-recolhida);
+    padding: 18px 8px;
+}
+
+body.menu-recolhido .app-conteudo {
+    margin-left: var(--largura-sidebar-recolhida);
+}
+
+/* Oculta os textos e títulos mantendo somente os ícones centralizados */
+body.menu-recolhido .sidebar-marca-texto,
+body.menu-recolhido .sidebar-titulo,
+body.menu-recolhido .sidebar-fila span,
+body.menu-recolhido .sidebar-link span,
+body.menu-recolhido .sidebar-recolher span,
+body.menu-recolhido .sidebar-ticket .voltar-ticket span,
+body.menu-recolhido .ticket-resumo-lateral {
+    display: none;
+}
+
+body.menu-recolhido .sidebar-marca {
+    justify-content: center;
+    padding: 4px 0;
+}
+
+body.menu-recolhido .sidebar-fila,
+body.menu-recolhido .sidebar-ticket .voltar-ticket {
+    justify-content: center;
+    padding: 10px 0;
+}
+
+body.menu-recolhido .sidebar-link,
+body.menu-recolhido .sidebar-recolher {
+    justify-content: center;
+    gap: 0;
+}
+
+body.menu-recolhido .sidebar-link:hover {
+    transform: none;
+}
+
+body.menu-recolhido .sidebar-footer {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+body.menu-recolhido .sidebar-recolher i {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   Adaptabilidade para o Modo Escuro (Dark Mode)
+   ========================================================= */
+[data-bs-theme="dark"] .sidebar {
+    background: linear-gradient(180deg, #182232 0%, #0b0f17 100%) !important;
+    border-right: 1px solid var(--borda-suave, #2d3748);
+}
+
+[data-bs-theme="dark"] .sidebar-fila {
+    background: var(--fundo-conteudo, #1e293b);
+    color: #38bdf8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .sidebar-fila i,
+[data-bs-theme="dark"] .sidebar-fila span {
+    color: #38bdf8;
+}
+
+[data-bs-theme="dark"] .sidebar-link {
+    color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .sidebar-link.active {
+    background: rgba(56, 189, 248, 0.15);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .sidebar-footer {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .sidebar-recolher {
+    color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .sidebar-recolher:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .sidebar-marca-texto {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+[data-bs-theme="dark"] .ticket-resumo-lateral {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+[data-bs-theme="dark"] .sidebar-ticket .voltar-ticket {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[data-bs-theme="dark"] .sidebar-ticket .voltar-ticket:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================
+   Navegação por domínio: ações, itens planejados e ajuda
+   ============================================================ */
+.sidebar-rolagem {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .3) transparent;
+    margin-top: 4px;
+    padding-right: 1px;
+}
+
+.sidebar-rolagem .sidebar-titulo {
+    margin-top: 20px;
+}
+
+.sidebar-acao {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sidebar-link-planejado {
+    cursor: default;
+    opacity: .58;
+}
+
+.sidebar-link-planejado:hover {
+    transform: none;
+    background: transparent;
+    color: rgba(255, 255, 255, .85);
+}
+
+.sidebar-link-planejado small {
+    font-size: 9px;
+    margin-left: 3px;
+    color: rgba(255, 255, 255, .82);
+    font-weight: 500;
+}
+
+.sidebar-fila.active {
+    outline: 2px solid rgba(255, 255, 255, .7);
+    outline-offset: 2px;
+}
+
+.sidebar-link:focus-visible,
+.sidebar-fila:focus-visible,
+.sidebar-recolher:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+body.menu-recolhido .sidebar-rolagem {
+    overflow-x: hidden;
+}
+
+body.menu-recolhido .sidebar-link-planejado small {
+    display: none;
+}
+
+.sidebar-ajuda-dialog {
+    box-sizing: border-box;
+    width: min(520px, calc(100vw - 32px));
+    max-height: min(80vh, 650px);
+    overflow: auto;
+    padding: 24px;
+    border: 1px solid var(--borda-suave, #cbd5e1);
+    border-radius: 14px;
+    background: var(--fundo-conteudo, #fff);
+    color: var(--texto-principal, #1f2937);
+    box-shadow: 0 18px 65px rgba(0, 0, 0, .25);
+}
+
+.sidebar-ajuda-dialog::backdrop {
+    background: rgba(3, 13, 30, .65);
+}
+
+.sidebar-ajuda-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.sidebar-ajuda-cabecalho h2 {
+    font-size: 19px;
+    margin: 0 0 16px;
+}
+
+.sidebar-ajuda-fechar {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.sidebar-ajuda-dialog p,
+.sidebar-ajuda-dialog dd {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.sidebar-ajuda-dialog dt {
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.sidebar-ajuda-dialog dd {
+    margin-left: 0;
+}

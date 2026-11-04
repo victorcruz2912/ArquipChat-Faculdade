@@ -1,0 +1,84 @@
+<body>
+    <main class="layout-split">
+
+        <!-- Banner Lateral -->
+        <section class="banner-split">
+            <div class="banner-split-conteudo">
+                <h1>Recuperação de Acesso,<br>Segurança e Agilidade.</h1>
+                <p>Plataforma de comunicação e suporte do Arquivo Público Municipal. Redefina sua senha para continuar
+                    conectado aos atendimentos.</p>
+            </div>
+        </section>
+
+        <!-- Painel do Formulário -->
+        <section class="painel-formulario-split">
+
+            <!-- Botão flutuante de Modo Escuro / Contraste -->
+            <button type="button" class="btn-alternar-tema" aria-label="Alternar modo escuro"
+                title="Alternar modo escuro">
+                <i class="bi bi-circle-half"></i>
+            </button>
+
+            <div class="card cartao-autenticacao">
+                <div class="card-body p-0">
+
+                    <div class="cabecalho-formulario">
+                        <div class="logo-area">
+                            <img class="logo-arquip" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>" alt="Logo Arquip">
+                        </div>
+                        <h3 class="titulo-sistema">
+                            ArquipChat
+                        </h3>
+                    </div>
+
+                    <div class="apresentacao-formulario">
+                        <h1>Esqueci minha senha</h1>
+                        <p>
+                            Informe o e-mail cadastrado para receber um link de redefinição de senha.
+                        </p>
+                    </div>
+
+                    <form class="formulario-autenticacao">
+                        <div class="campo-formulario mb-3">
+                            <label for="email" class="form-label">
+                                E-mail
+                            </label>
+                            <div class="input-container">
+                                <i class="bi bi-envelope"></i>
+                                <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail">
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-principal">
+                                Enviar link
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="rodape-formulario">
+                        <div class="separador">
+                            <hr>
+                            <span>ou</span>
+                            <hr>
+                        </div>
+                        <div class="cadastro-area">
+                            <p class="texto-cadastro">
+                                Lembrou sua senha?
+                            </p>
+                            <a href="<%= url('/login') %>" class="btn-cadastro">
+                                Entrar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé exclusivo da coluna da tela -->
+            <footer class="rodape-pagina">
+                <p>&copy; 2026 ARQUIP. Todos os direitos reservados.</p>
+            </footer>
+
+        </section>
+    </main>
+</body>

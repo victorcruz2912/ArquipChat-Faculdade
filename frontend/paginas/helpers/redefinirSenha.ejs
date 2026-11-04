@@ -1,0 +1,92 @@
+<body>
+    <main class="layout-split">
+        <section class="banner-split">
+            <div class="banner-split-conteudo">
+                <h1>Nova Senha,<br>Segurança Garantida.</h1>
+                <p>Insira sua nova senha de acesso abaixo para retomar o uso da plataforma de atendimento do Arquivo Público Municipal.</p>
+            </div>
+        </section>
+        <section class="painel-formulario-split">
+            <div class="card cartao-autenticacao">
+                <div class="card-body p-0">
+                    
+                    <div class="cabecalho-formulario">
+                        <div class="logo-area">
+                            <img class="logo-arquip" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>" alt="Logo Arquip">
+                        </div>
+                        <h3 class="titulo-sistema">
+                            ArquipChat
+                        </h3>
+                    </div>
+
+                    <div class="apresentacao-formulario">
+                        <h1>
+                            Redefinir senha
+                        </h1>
+                        <p>
+                            Crie uma nova senha para acessar sua conta.
+                        </p>
+                    </div>
+
+                    <form id="formRedefinirSenha" class="formulario-autenticacao">
+                        
+                        <div class="campo-formulario mb-3">
+                            <label for="nova-senha" class="form-label">
+                                Nova senha
+                            </label>
+                            <div class="input-container">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="nova-senha" class="form-control"
+                                    placeholder="Digite sua nova senha">
+                                <button type="button" class="btn-olho">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="campo-formulario mb-2">
+                            <label for="confirmar-senha" class="form-label">
+                                Confirmar nova senha
+                            </label>
+                            <div class="input-container">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="confirmar-senha" class="form-control"
+                                    placeholder="Repita a nova senha">
+                                <button type="button" class="btn-olho">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <small id="statusSenha" class="d-block mt-1"></small>
+                        </div>
+
+                        <p class="texto-ajuda-senha text-muted mb-4" style="font-size: 0.82rem;">
+                            Use no mínimo 8 caracteres, com letras e números.
+                        </p>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-principal">
+                                Redefinir senha
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="rodape-formulario">
+                        <div class="separador">
+                            <hr>
+                            <span>ou</span>
+                            <hr>
+                        </div>
+                        <div class="cadastro-area">
+                            <p class="texto-cadastro">
+                                Lembrou sua senha?
+                            </p>
+                            <a href="<%= url('/login') %>" class="btn-cadastro">
+                                Entrar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>

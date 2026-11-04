@@ -1,0 +1,159 @@
+<body>
+    <header class="cabecalho-principal">
+        <div class="cabecalho-conteudo">
+            <div class="logo-prefeitura">
+                <img id="brasaoPrefeitura" src="<%= url('/recursos/imagens/logos/brasao-sp.png') %>" alt="Prefeitura"
+                    class="img-fluid">
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <button type="button" class="btn btn-link text-decoration-none p-0 botao-acessibilidade"
+                    aria-label="Aumentar fonte">
+                    A+
+                </button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 botao-acessibilidade"
+                    aria-label="Diminuir fonte">
+                    A−
+                </button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 botao-acessibilidade"
+                    aria-label="Alternar contraste">
+                    <i class="bi bi-circle-half"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner-arquipchat">
+        <div class="container banner-conteudo pb-5">
+            <img src="<%= url('/recursos/imagens/logos/logo-nome.png') %>" alt="ArquipChat" class="logo-arquipchat">
+            <p class="descricao-arquipchat">
+                O ArquipChat é uma plataforma de atendimento que conecta
+                cidadãos e servidores públicos de forma rápida, simples e
+                organizada.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="area-cards pb-5">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5 justify-content-center">
+
+                <!-- CARD 1: Atendimento ao Cidadão -->
+                <div class="col d-flex justify-content-center">
+                    <div class="card cartao-autenticacao h-100">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="cabecalho-formulario">
+                                    <div class="logo-area">
+                                        <i class="bi bi-chat-dots text-white fs-4"></i>
+                                    </div>
+                                    <h3 class="titulo-sistema">Atendimento</h3>
+                                </div>
+
+                                <div class="apresentacao-formulario">
+                                    <h1>Precisa de ajuda?</h1>
+                                    <p>Converse com o ArquipChat e encontre informações ou serviços de forma prática.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <a href="<%= url('/atendimento') %>"
+                                    class="btn btn-primary btn-principal d-flex align-items-center justify-content-center text-decoration-none">
+                                    Iniciar atendimento
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Primeiro Acesso -->
+                <div class="col d-flex justify-content-center">
+                    <div class="card cartao-autenticacao h-100">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="cabecalho-formulario">
+                                    <div class="logo-area">
+                                        <i class="bi bi-person-plus text-white fs-4"></i>
+                                    </div>
+                                    <h3 class="titulo-sistema">Primeiro acesso?</h3>
+                                </div>
+
+                                <div class="apresentacao-formulario">
+                                    <h1>Crie sua conta</h1>
+                                    <p>Ainda não possui uma conta? Crie seu acesso para começar a utilizar o ArquipChat.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <a href="<%= url('/cadastro') %>"
+                                    class="btn btn-primary btn-principal d-flex align-items-center justify-content-center text-decoration-none">
+                                    Criar acesso
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Login -->
+                <div class="col d-flex justify-content-center">
+                    <div class="card cartao-autenticacao h-100">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="cabecalho-formulario">
+                                    <div class="logo-area">
+                                        <img class="logo-arquip" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>"
+                                            alt="Logo Arquip">
+                                    </div>
+                                    <h3 class="titulo-sistema">ArquipChat</h3>
+                                </div>
+
+                                <div class="apresentacao-formulario">
+                                    <h1>Bem-vindo de volta</h1>
+                                    <p>Acesse sua conta para continuar suas conversas.</p>
+                                </div>
+
+                                <form id="formLogin" class="formulario-autenticacao">
+                                    <div class="campo-formulario">
+                                        <label for="login" class="form-label">Login</label>
+                                        <div class="input-container">
+                                            <i class="bi bi-envelope"></i>
+                                            <input type="text" id="login" class="form-control"
+                                                placeholder="Seu login ou e-mail">
+                                        </div>
+                                    </div>
+
+                                    <div class="campo-formulario">
+                                        <div class="senha-header">
+                                            <label for="senha" class="form-label">Senha</label>
+                                            <a href="<%= url('/esqueciSenha') %>" class="esqueci-senha">Esqueci a senha</a>
+                                        </div>
+                                        <div class="input-container">
+                                            <i class="bi bi-lock icone-esquerda"></i>
+                                            <input type="password" id="senha" class="form-control"
+                                                placeholder="••••••••">
+                                            <button type="button" class="btn-olho"><i class="bi bi-eye"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <small id="statusLogin" class="mensagem-erro"></small>
+                                </form>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" form="formLogin"
+                                    class="btn btn-primary btn-principal">Entrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ARQUIP. Todos os direitos reservados.</p>
+    </footer>
+</body>

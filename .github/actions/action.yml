@@ -1,0 +1,28 @@
+name: Preparar ArquipChat para testes
+# Composite action: evita repetir instalação/build em workflows distintos.
+# Não provisiona PostgreSQL: cada job fornece seu próprio service postgres.
+description: Instala workspaces, aplica migrations em banco de testes e prepara o backend
+runs:
+  using: composite
+  steps:
+    - name: Preparar Node e cache npm
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: package-lock.json
+    - name: Instalar workspaces
+      shell: bash
+      run: npm ci
+    - name: Validar schema
+      shell: bash
+      run: npm exec --workspace backend -- prisma validate --config prisma.config.ts
+    - name: Aplicar migrations e gerar Prisma Client
+      shell: bash
+      run: npm run prisma:deploy --workspace backend
+    - name: Compilar backend
+      shell: bash
+      run: npm run build --workspace backend
+    - name: Carregar seed de testes
+      shell: bash
+      run: npm run seed --workspace database

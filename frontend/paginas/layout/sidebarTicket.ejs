@@ -1,0 +1,45 @@
+<aside class="sidebar sidebar-ticket">
+    <!-- Marca / Logo do Sistema -->
+    <div class="sidebar-marca">
+        <img class="sidebar-brasao" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>" alt="Logo do Arquivo Público"
+             onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'bi bi-bank2 sidebar-brasao-fallback'}))">
+        <span class="sidebar-marca-texto">Arquip<span class="texto-chat">Chat</span></span>
+    </div>
+
+    <!-- Botão de Voltar em Destaque -->
+    <a href="<%= url('/homeUsuario') %>" class="voltar-ticket" title="Voltar aos atendimentos">
+        <i class="bi bi-arrow-left"></i>
+        <span>Voltar aos atendimentos</span>
+    </a>
+
+    <!-- Resumo Compacto do Ticket (Nº + Status) -->
+    <div class="ticket-resumo-lateral">
+        <span class="resumo-lateral-num" id="stNumero">#—</span>
+        <span class="badge badge-cinza" id="stStatus">—</span>
+    </div>
+
+    <div class="sidebar-titulo">AÇÕES</div>
+    
+    <nav class="sidebar-menu">
+        <button type="button" class="sidebar-link" id="acaoResponder">
+            <i class="bi bi-reply"></i>
+            <span>Responder</span>
+        </button>
+        <button type="button" class="sidebar-link" id="acaoTempoReal">
+            <i class="bi bi-chat-dots"></i>
+            <span>Conversar ao vivo</span>
+        </button>
+        <button type="button" class="sidebar-link" id="acaoEncerrar">
+            <i class="bi bi-check2-circle"></i>
+            <span>Encerrar</span>
+        </button>
+    </nav>
+
+    <!-- Rodapé da Sidebar com Botão Recolher (mantendo o padrão das outras) -->
+    <div class="sidebar-footer">
+        <button type="button" class="sidebar-recolher" id="toggleSidebar" title="Recolher menu">
+            <i class="bi bi-chevron-double-left"></i>
+            <span>Recolher menu</span>
+        </button>
+    </div>
+</aside>

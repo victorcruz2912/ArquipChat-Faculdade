@@ -1,0 +1,114 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<header class="header">
+
+  <div class="header-esquerda">
+    <div class="header-badge">
+      <span class="header-logo">
+       <img id="logoBrasao" src="<%= url('/recursos/imagens/logos/brasao-sp.png') %>" alt="Logo da Prefeitura"
+          onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'bi bi-chat-square-text'}))">
+      </span>
+      <div class="header-badge-texto">
+        <strong>ArquipChat</strong>
+        <span>Atendimento Municipal</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-centro">
+    <form class="header-busca" id="buscaGlobal" role="search">
+      <i class="bi bi-search"></i>
+      <input type="search" id="campoBuscaGlobal" placeholder="Buscar atendimentos…" autocomplete="off">
+    </form>
+  </div>
+
+  <div class="header-direita">
+    <div class="header-notificacoes" id="menuNotificacoes">
+      <button
+        class="header-notificacao"
+        id="btnNotificacoes"
+        type="button"
+        aria-label="Notificações"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="dropdownNotificacoes"
+      >
+        <i class="bi bi-bell"></i>
+
+        <span
+          class="notificacao-contador"
+          id="contadorNotificacoes"
+          hidden
+          aria-label="0 notificações não lidas"
+        >
+          0
+        </span>
+      </button>
+
+      <section
+        class="notificacoes-dropdown"
+        id="dropdownNotificacoes"
+        aria-label="Central de notificações"
+        hidden
+      >
+        <header class="notificacoes-cabecalho">
+          <div>
+            <strong>Notificações</strong>
+            <span id="resumoNotificacoes">Acompanhe suas atualizações</span>
+          </div>
+
+          <button
+            type="button"
+            class="notificacoes-marcar-todas"
+            id="btnMarcarTodasLidas"
+            hidden
+          >
+            Marcar todas como lidas
+          </button>
+        </header>
+
+        <div
+          class="notificacoes-lista"
+          id="listaNotificacoes"
+          aria-live="polite"
+        ></div>
+
+        <p
+          class="notificacoes-estado"
+          id="estadoNotificacoes"
+        >
+          Carregando notificações…
+        </p>
+
+        <footer class="notificacoes-rodape">
+          <label
+            class="notificacoes-som"
+            for="toggleSomNotificacoes"
+          >
+            <span>
+              <i class="bi bi-volume-up"></i>
+              Sons de notificações
+            </span>
+
+            <input
+              type="checkbox"
+              id="toggleSomNotificacoes"
+              checked
+            >
+          </label>
+        </footer>
+      </section>
+    </div>
+    <button class="header-notificacao" id="btnAlternarTema" aria-label="Alternar modo escuro" title="Alternar tema">
+      <i class="bi bi-moon-stars"></i>
+    </button>
+    <div class="header-usuario" id="menuUsuario">
+      <button class="avatar-usuario" id="btnAvatar" aria-haspopup="true" aria-expanded="false" aria-label="Abrir menu do usuário">?</button>
+      <div class="usuario-dropdown" id="dropdownUsuario" hidden>
+        <a href="<%= url('/minha-conta') %>" class="dropdown-item"><i class="bi bi-person"></i>Minha conta</a>
+        <button type="button" class="dropdown-item" id="btnSairHeader"><i
+            class="bi bi-box-arrow-right"></i>Sair</button>
+      </div>
+    </div>
+  </div>
+
+</header>

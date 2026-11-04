@@ -1,0 +1,138 @@
+<body>
+    <main class="layout-split">
+        <section class="banner-split">
+            <div class="banner-split-conteudo">
+                <h1>Atendimento Rápido,<br>Conectando Cidadãos e Servidores.</h1>
+                <p>Plataforma de comunicação e suporte do Arquivo Público Municipal. Garantindo agilidade, organização e
+                    transparência para a cidade de São Paulo.</p>
+            </div>
+        </section>
+
+        <section class="painel-formulario-split">
+            <button type="button" class="btn-alternar-tema" aria-label="Alternar modo escuro"
+                title="Alternar modo escuro">
+                <i class="bi bi-circle-half"></i>
+            </button>
+
+            <div class="card cartao-autenticacao">
+                <div class="card-body p-0">
+
+                    <div class="cabecalho-formulario">
+                        <div class="logo-area">
+                            <img class="logo-arquip" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>" alt="Logo Arquip">
+                        </div>
+                        <h3 class="titulo-sistema">ArquipChat</h3>
+                    </div>
+
+                    <div class="apresentacao-formulario">
+                        <h1>Crie sua conta</h1>
+                        <p>Preencha seus dados para começar a conversar.</p>
+                    </div>
+
+                    <form id="formCadastro" class="formulario-autenticacao">
+
+                        <div class="campo-formulario">
+                            <label class="form-label">Você é</label>
+                            <div class="perfil-acesso">
+                                <input type="radio" class="btn-check" name="perfil" id="municipe" autocomplete="off"
+                                    checked>
+                                <label class="cartao-perfil" for="municipe">
+                                    <div class="titulo-perfil"><i class="bi bi-person"></i><span>Munícipe</span></div>
+                                    <small>Atendimento ao cidadão</small>
+                                </label>
+                                <input type="radio" class="btn-check" name="perfil" id="servidor" autocomplete="off">
+                                <label class="cartao-perfil" for="servidor">
+                                    <div class="titulo-perfil"><i class="bi bi-person-badge"></i><span>Servidor</span>
+                                    </div>
+                                    <small>Vínculo funcional</small>
+                                </label>
+                            </div>
+                            <div id="grupoOrgao" class="mt-2" style="display:none;">
+                                <label for="orgao" class="form-label">Órgão de origem</label>
+                                <select id="orgao" name="orgao" class="form-select">
+                                    <option value="">Selecione seu órgão...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="nome" class="form-label">Nome completo</label>
+                            <div class="input-container">
+                                <i class="bi bi-person"></i>
+                                <input type="text" id="nome" class="form-control" placeholder="Seu nome completo">
+                            </div>
+                            <div id="statusNome" class="mensagem-erro-feedback"></div>
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="email" class="form-label">E-mail</label>
+                            <div class="input-container">
+                                <i class="bi bi-envelope"></i>
+                                <input type="email" id="email" class="form-control"
+                                    placeholder="seu.nome@prefeitura.sp.gov.br">
+                            </div>
+                            <div id="statusEmail" class="mensagem-erro-feedback"></div>
+                        </div>
+
+                        <div id="campos-senha">
+                            <div class="campo-formulario">
+                                <label for="senha" class="form-label">Senha</label>
+                                <div class="input-container">
+                                    <i class="bi bi-lock"></i>
+                                    <input type="password" id="senha" class="form-control"
+                                        placeholder="Mínimo 8 caracteres">
+                                    <button type="button" class="btn-olho"><i class="bi bi-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="campo-formulario">
+                                <label for="confirmar-senha" class="form-label">Confirmar senha</label>
+                                <div class="input-container">
+                                    <i class="bi bi-lock"></i>
+                                    <input type="password" id="confirmar-senha" class="form-control"
+                                        placeholder="Repita a senha">
+                                    <button type="button" class="btn-olho"><i class="bi bi-eye"></i></button>
+                                </div>
+                                <div id="statusSenha" class="mensagem-erro-feedback"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bloco do Termo de Uso -->
+                        <div class="campo-formulario">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="termos">
+                                <label class="form-check-label" for="termos">
+                                    Li e aceito os <a href="#">Termos de Uso</a> e a <a href="#">Política de
+                                        Privacidade</a>.
+                                </label>
+                            </div>
+                            <div id="statusTermos" class="mensagem-erro-feedback"></div>
+                        </div>
+
+                        <!-- Botão de Envio separado para respeitar o gap uniforme -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-principal">Criar conta</button>
+                        </div>
+
+                    </form>
+
+                    <div class="rodape-formulario">
+                        <div class="separador">
+                            <hr><span>ou</span>
+                            <hr>
+                        </div>
+                        <div class="cadastro-area">
+                            <p class="texto-cadastro">Já tem uma conta?</p>
+                            <a href="<%= url('/login') %>" class="btn-cadastro">Entrar</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Rodapé exclusivo da coluna da tela -->
+            <footer class="rodape-pagina">
+                <p>&copy; 2026 ARQUIP. Todos os direitos reservados.</p>
+            </footer>
+
+        </section>
+    </main>
+</body>

@@ -1,0 +1,294 @@
+/* VARIÁVEIS DE TEMA (Padrão e Escuro) */
+:root {
+  --bg-main: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f3f5;
+  --text-primary: #212529;
+  --text-secondary: #64768a;
+  --border-suave: #e5e5e5;
+  --fundo-secao: #f8f9fa;
+  --fundo-conteudo: #ffffff;
+  --tom-azul-100: rgba(8, 129, 200, 0.15);
+  --azul-arquip: #0881c8;
+}
+
+[data-bs-theme="dark"] {
+  --bg-main: #131314;           
+  --bg-surface: #1e1f20;        
+  --bg-surface-hover: #2d2e30;  
+  --text-primary: #e3e3e3;      
+  --text-secondary: #8e918f;    
+  --border-suave: #333538;      
+  --fundo-secao: #1e1f20;
+  --fundo-conteudo: #131314;
+  --tom-azul-100: rgba(168, 199, 250, 0.2);
+  --azul-arquip: #a8c7fa;       
+}
+
+/* ESTILOS GERAIS & TRANSIÇÃO SUAVE */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Header */
+.cabecalho-principal {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-suave);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.cabecalho-conteudo {
+  width: 100%;
+  max-width: 1200px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-prefeitura img {
+  max-height: 70px;
+  width: auto;
+}
+
+.botao-acessibilidade {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--azul-arquip);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.botao-acessibilidade i {
+  font-size: 22px;
+}
+
+/* Banner */
+.banner-arquipchat {
+  position: relative;
+  min-height: 360px;
+  background-image:
+    linear-gradient(rgba(8, 129, 200, 0.88), rgba(8, 129, 200, 0.88)),
+    url("../../../recursos/imagens/fotoArquivo.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+[data-bs-theme="dark"] .banner-arquipchat {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)),
+    url("../../../recursos/imagens/fotoArquivo.jpg");
+}
+
+.logo-arquipchat {
+  max-width: 450px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.descricao-arquipchat {
+  color: #ffffff;
+}
+
+/* Cards de Autenticação */
+.card-body {
+  padding: 0;
+}
+
+.area-cards {
+  margin-top: -90px;
+  position: relative;
+}
+
+.cartao-autenticacao {
+  width: 100%;
+  max-width: 452px;
+  margin: 0 auto;
+  min-height: 500px;
+  padding: 48px 44px 40px;
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-suave) !important;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .cartao-autenticacao {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/**** CABEÇALHO DO FORMULÁRIO ****/
+.cabecalho-formulario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.logo-area {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #0881c8, #0a5f9c);
+  box-shadow: 0 8px 18px -6px rgba(14, 130, 205, .6);
+  flex-shrink: 0;
+}
+
+.logo-area i,
+.logo-area img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.logo-arquip {
+  width: 27px;
+  height: 27px;
+}
+
+.titulo-sistema {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/**** APRESENTAÇÃO ****/
+.apresentacao-formulario h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text-primary);
+}
+
+.apresentacao-formulario p {
+  margin: 0 0 30px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/**** FORMULÁRIO ****/
+.campo-formulario {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  color: var(--text-primary);
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+.input-container input {
+  width: 100%;
+  padding-left: 45px;
+  padding-right: 45px;
+}
+
+.input-container .bi-envelope,
+.input-container .icone-esquerda {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  z-index: 2;
+}
+
+.form-control {
+  height: 52px;
+  padding-left: 44px;
+  padding-right: 44px;
+  font-size: 15px;
+  background: var(--fundo-secao);
+  border: 1px solid var(--border-suave);
+  border-radius: 12px;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary);
+}
+
+.form-control:focus {
+  background: var(--fundo-conteudo);
+  border-color: var(--azul-arquip);
+  box-shadow: 0 0 0 3px var(--tom-azul-100);
+  color: var(--text-primary);
+}
+
+.senha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.esqueci-senha {
+  font-size: 13px;
+  color: var(--azul-arquip);
+  text-decoration: none;
+}
+
+.esqueci-senha:hover {
+  text-decoration: underline;
+}
+
+.btn-olho {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transform: translateY(-50%);
+}
+
+/**** BOTÕES ****/
+.btn-principal {
+  height: 54px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #0881c8, #1084d6);
+  border: none;
+  box-shadow: 0 8px 18px -6px rgba(14, 130, 205, .6);
+  color: #fff;
+}
+
+[data-bs-theme="dark"] .btn-principal {
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+  box-shadow: 0 8px 18px -6px rgba(59, 130, 246, 0.4);
+}
+
+footer {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+  color: #a1a1aa; 
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+}

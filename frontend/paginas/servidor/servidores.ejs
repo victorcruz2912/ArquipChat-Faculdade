@@ -1,0 +1,457 @@
+<main class="conteudo pagina-servidores">
+  <header class="cabecalho cabecalho-gerenciamento">
+    <div>
+      <h1>Servidores</h1>
+      <p>Consulte a equipe, acompanhe a disponibilidade e gerencie perfis operacionais.</p>
+    </div>
+
+    <button type="button" class="btn-primario btn-novo-servidor" id="btnNovoServidor" hidden>
+      <i class="bi bi-person-plus"></i>
+      Novo servidor
+    </button>
+  </header>
+
+  <section class="resumo" id="resumoServidores" aria-label="Resumo dos servidores"></section>
+
+  <section class="painel-tickets painel-servidores" aria-live="polite">
+    <div class="painel-filtros filtros-servidores">
+      <label class="campo-busca">
+        <span class="visualmente-oculto">Buscar servidor</span>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" id="filtroBusca"
+          placeholder="Buscar por nome, e-mail, cargo, matrícula ou núcleo…"
+          autocomplete="off">
+      </label>
+
+      <label class="filtro-select">
+        <span>Núcleo</span>
+        <select id="filtroNucleo"><option value="">Todos</option></select>
+      </label>
+
+      <label class="filtro-select">
+        <span>Situação</span>
+        <select id="filtroSituacao">
+          <option value="">Todas</option>
+          <option value="ativo">Ativos</option>
+          <option value="inativo">Inativos</option>
+        </select>
+      </label>
+
+      <label class="filtro-select">
+        <span>Disponibilidade</span>
+        <select id="filtroDisponibilidade">
+          <option value="">Todas</option>
+          <option value="disponivel">Disponíveis</option>
+          <option value="ocupado">Ocupados</option>
+          <option value="ausente">Ausentes</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tabela-responsiva">
+      <table class="tabela-tickets tabela-servidores">
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th>Servidor</th>
+            <th>Cargo</th>
+            <th>Núcleo(s)</th>
+            <th>Disponibilidade</th>
+            <th>Situação</th>
+            <th class="col-acoes"><span class="visualmente-oculto">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody id="listaServidores"></tbody>
+      </table>
+    </div>
+
+    <p id="estadoCarregando" class="estado">Carregando servidores…</p>
+    <div id="estadoVazio" class="estado estado-vazio-servidores" hidden>
+      <i class="bi bi-people" aria-hidden="true"></i>
+      <strong>Nenhum servidor encontrado</strong>
+      <span>Altere os filtros ou cadastre um novo servidor.</span>
+    </div>
+  </section>
+
+  <section class="secao-equipes-navegacao" aria-labelledby="tituloEquipesNavegacao">
+    <div class="secao-cabecalho-gerenciamento">
+      <div>
+        <h2 class="secao-titulo" id="tituloEquipesNavegacao">Equipes por núcleo</h2>
+        <p>Visão rápida da composição das equipes. Filtre a listagem ou abra os detalhes de cada núcleo.</p>
+      </div>
+
+      <a class="link-gerenciamento" href="<%= url('/nucleos') %>">
+        Abrir gestão de núcleos
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="nucleos-grade nucleos-grade-navegacao" id="listaEquipes"></div>
+  </section>
+</main>
+
+<aside class="offcanvas offcanvas-end painel-gerenciamento" tabindex="-1"
+  id="painelGerenciarServidor" aria-labelledby="tituloGerenciarServidor">
+  <div class="offcanvas-header">
+    <div>
+      <span class="gerenciamento-eyebrow">Servidor</span>
+      <h2 class="offcanvas-title" id="tituloGerenciarServidor">Gerenciar servidor</h2>
+      <p id="emailGerenciarServidor" class="gerenciamento-email"></p>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div id="mensagemGerenciamento" class="mensagem-gerenciamento" hidden></div>
+
+    <section class="gerenciamento-secao">
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Perfil profissional</h3>
+          <p>Dados administrativos do servidor.</p>
+        </div>
+        <span id="badgeSituacaoGerenciar" class="badge badge-cinza"></span>
+      </div>
+
+      <div class="form-grade">
+        <label class="campo-form campo-form-largo">
+          <span>Nome</span>
+          <input type="text" id="gerenciarNome" disabled>
+        </label>
+
+        <label class="campo-form">
+          <span>Cargo</span>
+          <input type="text" id="gerenciarCargo" maxlength="100">
+        </label>
+
+        <label class="campo-form">
+          <span>Matrícula</span>
+          <input type="text" id="gerenciarMatricula" maxlength="50">
+        </label>
+
+        <label class="campo-form campo-form-largo">
+          <span>Disponibilidade</span>
+          <select id="gerenciarDisponibilidade">
+            <option value="disponivel">Disponível</option>
+            <option value="ocupado">Ocupado</option>
+            <option value="ausente">Ausente</option>
+          </select>
+          <small>Indica se o servidor deseja receber novos atendimentos.</small>
+        </label>
+      </div>
+    </section>
+
+    <section class="gerenciamento-secao">
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Vínculos com núcleos</h3>
+          <p>Papéis atuais do servidor nas equipes.</p>
+        </div>
+      </div>
+      <div id="listaVinculosServidor" class="lista-vinculos"></div>
+      <p class="gerenciamento-aviso">
+        Esta seção é uma visão por servidor. Alterações estruturais de equipe são feitas em
+        <strong>Gerenciar equipe</strong>, nos cards de núcleo.
+      </p>
+    </section>
+
+    <section class="gerenciamento-secao" id="secaoAfastamentos" hidden>
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Afastamentos</h3>
+          <p>Férias, licenças e outros períodos formais de ausência.</p>
+        </div>
+
+        <button type="button" class="btn-primario btn-compacto" id="btnNovoAfastamento" hidden>
+          <i class="bi bi-calendar-plus"></i>
+          Registrar
+        </button>
+      </div>
+
+      <div id="estadoAfastamentos" class="afastamentos-estado">
+        Carregando afastamentos…
+      </div>
+
+      <div id="listaAfastamentos" class="lista-afastamentos"></div>
+
+      <p class="gerenciamento-aviso afastamento-regra">
+        <i class="bi bi-info-circle"></i>
+        <span>
+          O afastamento formal do titular é o que ativa a suplência de chefia.
+          A disponibilidade “ausente” não ativa sucessão.
+        </span>
+      </p>
+    </section>
+
+    <section class="gerenciamento-secao gerenciamento-secao-perigo" id="secaoAdministrativa" hidden>
+      <div>
+        <h3>Administração do perfil</h3>
+        <p>Desativar remove a capacidade operacional, preservando o histórico.</p>
+      </div>
+      <button type="button" class="btn-perigo" id="btnAlternarAtivo"></button>
+    </section>
+  </div>
+
+  <div class="offcanvas-footer gerenciamento-rodape">
+    <button type="button" class="btn-secundario" data-bs-dismiss="offcanvas">Fechar</button>
+    <button type="button" class="btn-primario" id="btnSalvarServidor">Salvar alterações</button>
+  </div>
+</aside>
+
+
+<!-- Criar / editar afastamento -->
+<dialog id="modalAfastamento" class="dialogo-novo dialogo-servidor">
+  <form id="formAfastamento">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow">Afastamento</span>
+        <h2 id="tituloModalAfastamento">Registrar afastamento</h2>
+        <p id="textoModalAfastamento">Informe o período formal de ausência.</p>
+      </div>
+
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharModalAfastamento"
+        aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="form-grade">
+      <label class="campo-form campo-form-largo">
+        <span>Tipo</span>
+        <input
+          type="text"
+          id="afastamentoTipo"
+          maxlength="100"
+          list="tiposAfastamento"
+          placeholder="Ex.: Férias, Licença médica, Capacitação"
+        >
+
+        <datalist id="tiposAfastamento">
+          <option value="Férias"></option>
+          <option value="Licença médica"></option>
+          <option value="Licença"></option>
+          <option value="Capacitação"></option>
+          <option value="Outro"></option>
+        </datalist>
+      </label>
+
+      <label class="campo-form">
+        <span>Início</span>
+        <input type="datetime-local" id="afastamentoInicio" required>
+      </label>
+
+      <label class="campo-form">
+        <span>Fim</span>
+        <input type="datetime-local" id="afastamentoFim" required>
+      </label>
+    </div>
+
+    <p class="erro-form" id="erroFormAfastamento" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" class="btn-secundario" id="btnCancelarModalAfastamento">
+        Cancelar
+      </button>
+
+      <button type="submit" class="btn-primario" id="btnSalvarAfastamento">
+        Salvar afastamento
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Gestão / consulta da equipe por núcleo -->
+<aside class="offcanvas offcanvas-end painel-gerenciamento painel-equipe" tabindex="-1"
+  id="painelGerenciarEquipe" aria-labelledby="tituloGerenciarEquipe">
+  <div class="offcanvas-header">
+    <div>
+      <span class="gerenciamento-eyebrow" id="siglaGerenciarEquipe">Núcleo</span>
+      <h2 class="offcanvas-title" id="tituloGerenciarEquipe">Equipe do núcleo</h2>
+      <p id="descricaoGerenciarEquipe" class="gerenciamento-email"></p>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div id="mensagemEquipe" class="mensagem-gerenciamento" hidden></div>
+
+    <section class="gerenciamento-secao">
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Composição da equipe</h3>
+          <p id="textoModoEquipe">Consulte os servidores vinculados e seus papéis.</p>
+        </div>
+
+        <button type="button" class="btn-primario btn-compacto"
+          id="btnVincularServidorEquipe" hidden>
+          <i class="bi bi-person-plus"></i>
+          Vincular servidor
+        </button>
+      </div>
+
+      <div id="listaEquipeGerenciamento" class="lista-equipe-gerenciamento"></div>
+    </section>
+
+    <section class="gerenciamento-secao">
+      <div class="bloco-regra">
+        <i class="bi bi-shield-check"></i>
+        <div>
+          <strong>Regras de chefia protegidas</strong>
+          <p>
+            Um núcleo não pode ter dois titulares, nem perder seu titular por uma alteração comum.
+            A troca de titularidade é uma operação própria e atômica.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="offcanvas-footer gerenciamento-rodape">
+    <button type="button" class="btn-secundario" data-bs-dismiss="offcanvas">Fechar</button>
+  </div>
+</aside>
+
+<!-- Vincular servidor a núcleo -->
+<dialog id="modalVincularServidorEquipe" class="dialogo-novo dialogo-servidor">
+  <form id="formVincularServidorEquipe">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow">Equipe</span>
+        <h2>Vincular servidor</h2>
+        <p id="textoVincularServidorEquipe">Adicione um servidor ao núcleo.</p>
+      </div>
+
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharVincularServidorEquipe"
+        aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="form-grade">
+      <label class="campo-form campo-form-largo">
+        <span>Servidor</span>
+        <select id="vincularServidorId" required></select>
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>Papel</span>
+        <select id="vincularPapel" required>
+          <option value="atendente">Atendente</option>
+          <option value="suplente">Suplente</option>
+          <option value="titular">Titular</option>
+        </select>
+        <small id="ajudaPapelVinculo"></small>
+      </label>
+    </div>
+
+    <p class="erro-form" id="erroVincularServidorEquipe" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" id="btnCancelarVincularServidorEquipe" class="btn-secundario">
+        Cancelar
+      </button>
+      <button type="submit" class="btn-primario">
+        <i class="bi bi-person-plus"></i>
+        Vincular
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Transferência atômica da titularidade -->
+<dialog id="modalTransferirTitularidade" class="dialogo-novo dialogo-servidor">
+  <form id="formTransferirTitularidade">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow">Titularidade</span>
+        <h2>Transferir titularidade</h2>
+        <p id="textoTransferirTitularidade">
+          Escolha outro servidor já vinculado ao núcleo.
+        </p>
+      </div>
+
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharTransferirTitularidade"
+        aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <label class="campo-form">
+      <span>Novo titular</span>
+      <select id="novoTitularServidorId" required></select>
+      <small>
+        O titular atual será convertido para atendente na mesma transação.
+      </small>
+    </label>
+
+    <p class="erro-form" id="erroTransferirTitularidade" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" id="btnCancelarTransferirTitularidade" class="btn-secundario">
+        Cancelar
+      </button>
+      <button type="submit" class="btn-primario">
+        <i class="bi bi-arrow-left-right"></i>
+        Transferir titularidade
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="modalNovoServidor" class="dialogo-novo dialogo-servidor">
+  <form id="formNovoServidor">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow">Cadastro</span>
+        <h2>Novo servidor</h2>
+        <p>Crie a conta e o perfil profissional na mesma operação.</p>
+      </div>
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharNovoServidor" aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="form-grade">
+      <label class="campo-form campo-form-largo">
+        <span>Nome</span>
+        <input type="text" id="novoNome" required maxlength="100">
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>E-mail</span>
+        <input type="email" id="novoEmail" required maxlength="100">
+      </label>
+
+      <label class="campo-form">
+        <span>Cargo</span>
+        <input type="text" id="novoCargo" required maxlength="100">
+      </label>
+
+      <label class="campo-form">
+        <span>Matrícula</span>
+        <input type="text" id="novoMatricula" maxlength="50">
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>Afiliação</span>
+        <input type="text" id="novoAfiliacao" maxlength="100">
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>Senha inicial</span>
+        <input type="password" id="novoSenha" required minlength="8" maxlength="72">
+        <small>Mínimo de 8 caracteres.</small>
+      </label>
+    </div>
+
+    <p class="erro-form" id="erroNovoServidor" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" id="btnCancelarNovoServidor" class="btn-secundario">Cancelar</button>
+      <button type="submit" class="btn-primario">
+        <i class="bi bi-person-plus"></i>
+        Criar servidor
+      </button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,284 @@
+/* =================================================_ */
+/* LAYOUT DIVIDIDO E FIXO (TELA INTEIRA) */
+/* ================================================= */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    overflow: hidden; /* Trava a rolagem global da página */
+}
+
+.layout-split {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Lado Esquerdo: Banner Estático com Gradiente Escuro Neutro */
+.banner-split {
+    flex: 1;
+    height: 100%;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.75)), url("../../recursos/imagens/fotoArquivo.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+}
+
+.banner-split-conteudo {
+    max-width: 550px;
+}
+
+.banner-split-conteudo h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.banner-split-conteudo p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Lado Direito: Painel do Formulário com Rolagem Interna */
+.painel-formulario-split {
+    width: 580px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    overflow-y: auto; /* Se o conteúdo crescer, rola apenas aqui dentro */
+    background-color: #f8fafc;
+}
+
+/* ================================================= */
+/* CARTÃO E COMPONENTES DO FORMULÁRIO */
+/* ================================================= */
+.cartao-autenticacao {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px 36px;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    background: #fff;
+    margin: auto; /* Centraliza perfeitamente e evita cortes */
+}
+
+.cabecalho-formulario {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.logo-area {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #0881c8, #0a5f9c);
+    box-shadow: 0 8px 18px -6px rgba(14, 130, 205, .6);
+    flex-shrink: 0;
+}
+
+.logo-arquip {
+    width: 27px;
+    height: 27px;
+}
+
+.titulo-sistema {
+    font-size: 22px;
+    font-weight: 800;
+    color: #212529;
+    margin: 0;
+}
+
+.apresentacao-formulario h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.apresentacao-formulario p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: #64768a;
+    line-height: 1.5;
+}
+
+.campo-formulario {
+    margin-bottom: 1.2rem;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 6px;
+}
+
+/* Inputs e Ícones */
+.input-container {
+    position: relative;
+    width: 100%;
+}
+
+.input-container input {
+    width: 100%;
+    height: 48px;
+    padding-left: 45px;
+    padding-right: 45px;
+    border-radius: 12px;
+    background: #f6f8fb;
+    border: 1px solid #ced4da;
+    color: #212529;
+}
+
+.input-container input:focus {
+    border-color: #0881c8;
+    box-shadow: 0 0 0 0.2rem rgba(8, 129, 200, 0.15);
+    background: #fff;
+    outline: none;
+}
+
+.input-container > i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    z-index: 2;
+}
+
+/* Botão de alternar visualização de senha (olhinho) */
+.btn-olho {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #6c757d;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-olho:hover {
+    color: #0881c8;
+}
+
+/* Validações e Textos de Ajuda */
+#statusSenha {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+#statusSenha.text-success {
+    color: #198754 !important;
+}
+
+#statusSenha.text-danger {
+    color: #dc3545 !important;
+}
+
+.texto-ajuda-senha {
+    font-size: 0.82rem;
+    color: #6c757d;
+    margin-top: -4px;
+    margin-bottom: 1.2rem;
+}
+
+/* Botão Principal */
+.btn-principal {
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #0881c8, #1084d6);
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 8px 18px -6px rgba(14, 130, 205, .6);
+    color: white;
+}
+
+.btn-principal:hover {
+    background: linear-gradient(145deg, #0771b0, #0e75bd);
+}
+
+/* Rodapé do Formulário */
+.rodape-formulario {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #adb5bd;
+    font-size: 0.85rem;
+    margin: 18px 0;
+}
+
+.separador hr {
+    flex: 1;
+    border-top: 1px solid #dee2e6;
+    margin: 0;
+}
+
+.separador span {
+    padding: 0 10px;
+}
+
+.texto-cadastro {
+    font-size: 0.9rem;
+    color: #6c757d;
+    display: inline;
+    margin-right: 5px;
+    margin-bottom: 0;
+}
+
+.btn-cadastro {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0881c8;
+    text-decoration: none;
+}
+
+.btn-cadastro:hover {
+    text-decoration: underline;
+}
+
+/* ================================================= */
+/* RESPONSIVIDADE (TELAS MENORES / CELULARES) */
+/* ================================================= */
+@media (max-width: 992px) {
+    body {
+        overflow: auto; /* Libera o scroll em telas pequenas */
+    }
+    .layout-split {
+        flex-direction: column;
+        height: auto;
+    }
+    .banner-split {
+        padding: 40px 20px;
+        min-height: 220px;
+        height: auto;
+    }
+    .painel-formulario-split {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        overflow-y: visible;
+    }
+}

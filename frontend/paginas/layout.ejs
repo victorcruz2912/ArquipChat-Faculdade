@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= typeof descricao !== 'undefined' ? descricao : 'ArquipChat' %>">
+  <title><%= typeof titulo !== 'undefined' ? titulo : 'ArquipChat' %></title>
+  <meta name="arquip-base-path" content="<%= basePath %>">
+  <meta name="arquip-api-base" content="<%= url('/api') %>">
+  <meta name="arquip-socket-path" content="<%= socketPath %>">
+
+  <!-- CSS base: tokens PRIMEIRO, depois o resto -->
+  <link rel="stylesheet" href="<%= assetVersionado('/css/layout/base.css') %>">
+  <link rel="stylesheet" href="<%= assetVersionado('/css/bootstrap.min.css') %>">
+  <link rel="stylesheet" href="<%= assetVersionado('/css/layout/header.css') %>">
+  <link rel="stylesheet" href="<%= assetVersionado('/css/layout/footer.css') %>">
+  <link rel="stylesheet" href="<%= assetVersionado('/css/layout/sidebar.css') %>">
+
+  <!-- CSS de componentes desta página -->
+  <% (typeof cssComponentes !== 'undefined' ? cssComponentes : []).forEach(function (css) { %>
+    <link rel="stylesheet" href="<%= assetVersionado(css) %>">
+  <% }); %>
+
+  <!-- CSS específico desta página -->
+  <% if (typeof cssPagina !== 'undefined' && cssPagina) { %>
+    <link rel="stylesheet" href="<%= assetVersionado(cssPagina) %>">
+  <% } %>
+</head>
+
+<body class="pagina-<%= typeof page !== 'undefined' ? page : '' %>">
+
+  <%- include('layout/header') %>
+
+  <div class="app-corpo">
+    <% if (typeof page!== 'undefined' && page === 'ticket') { %>
+    <%- include('layout/sidebarTicket') %>
+    <% } else if (typeof sidebar !== 'undefined' && sidebar === 'atendente') { %>
+    <%- include('layout/sidebarAtendente') %>
+    <% } else { %>
+    <%- include('layout/sidebar') %>
+    <% } %>
+
+    <div class="app-conteudo">
+      <%- body %>
+      <%- include('layout/footer') %>
+    </div>
+  </div>
+
+  <!-- Configuração global de caminhos do frontend -->
+  <script>
+    function obterConfigArquip(nome, fallback = '') {
+      return (
+        document.querySelector(
+          `meta[name="${nome}"]`
+        )?.content ||
+        fallback
+      );
+    }
+
+    window.ARQUIP_CONFIG =
+      Object.freeze({
+        basePath:
+          obterConfigArquip(
+            'arquip-base-path'
+          ),
+
+        apiBase:
+          obterConfigArquip(
+            'arquip-api-base',
+            '/api'
+          ),
+
+        socketPath:
+          obterConfigArquip(
+            'arquip-socket-path',
+            '/socket.io'
+          ),
+      });
+
+    window.arquipUrl =
+      function (caminho = '') {
+        const base =
+          window.ARQUIP_CONFIG
+            ?.basePath ||
+          '';
+
+        if (!caminho) {
+          return base || '/';
+        }
+
+        if (
+          /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(
+            caminho
+          ) ||
+          caminho.startsWith('#') ||
+          caminho.startsWith('mailto:') ||
+          caminho.startsWith('tel:')
+        ) {
+          return caminho;
+        }
+
+        const normalizado =
+          caminho.startsWith('/')
+            ? caminho
+            : `/${caminho}`;
+
+        if (
+          base &&
+          (
+            normalizado === base ||
+            normalizado.startsWith(
+              `${base}/`
+            )
+          )
+        ) {
+          return normalizado;
+        }
+
+        return `${base}${normalizado}`;
+      };
+  </script>
+
+  <!-- Bootstrap primeiro -->
+  <script src="<%= assetVersionado('/javascript/bootstrap.bundle.min.js') %>"></script>
+
+  <!-- JS base: api.js e auth.js (ANTES de header/sidebar, que dependem deles) -->
+  <% (typeof jsBase !== 'undefined' ? jsBase : []).forEach(function (js) { %>
+    <script src="<%= assetVersionado(js) %>"></script>
+  <% }); %>
+
+  <!-- Socket.IO: uma única conexão compartilhada por toda a aba -->
+  <script src="<%= url('/socket.io/socket.io.js') %>"></script>
+  <script src="<%= assetVersionado('/javascript/helpers/socketClient.js') %>"></script>
+
+  <!-- JS de layout (usam usuarioAtual/sair do auth.js → vêm DEPOIS do jsBase) -->
+  <script src="<%= assetVersionado('/javascript/layout/header.js') %>"></script>
+  <script src="<%= assetVersionado('/javascript/helpers/notificacoes.js') %>"></script>
+
+  <% if (typeof page !== 'undefined' && page === 'ticket') { %>
+  <script src="<%= assetVersionado('/javascript/layout/sidebarTicket.js') %>"></script>
+  <% } else { %>
+  <script src="<%= assetVersionado('/javascript/layout/sidebar.js') %>"></script>
+  <% } %> 
+
+  <!-- JS específico desta página -->
+  <% (typeof jsPagina !== 'undefined' ? jsPagina : []).forEach(function (js) { %>
+    <script src="<%= assetVersionado(js) %>"></script>
+  <% }); %>
+
+</body>
+
+</html>

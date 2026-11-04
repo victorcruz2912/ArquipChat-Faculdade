@@ -1,0 +1,23 @@
+# Dependências (reconstruíveis com npm install)
+node_modules/
+
+# Artefatos gerados (reconstruíveis)
+backend/generated
+backend/dist/                # Build do TypeScript compilado (tsc)
+database/storage/
+
+# Segredos e variáveis
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ferramentas de IA / editor (config pessoal)
+backend/.agents/
+backend/.claude/
+backend/.windsurf/

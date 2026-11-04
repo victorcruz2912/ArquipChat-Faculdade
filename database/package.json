@@ -1,0 +1,15 @@
+{
+    "name": "arquipdatabase",
+    "version": "1.0.0",
+    "type": "module",
+    "private": true,
+    "scripts": {
+      "seed": "tsx seeds/seed.ts"
+    },
+
+    "devDependencies": {
+  "tsx": "^4.23.1"
+}
+  }
+
+  

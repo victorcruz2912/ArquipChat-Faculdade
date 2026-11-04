@@ -1,0 +1,502 @@
+// ============================================================================
+//  ArquipChat — Schema Prisma
+//
+//  REGRAS QUE O BANCO NÃO GARANTE (vivem na APLICAÇÃO, em transação):
+//   [A1] nivel = servidor  <=>  existe linha em Servidor (criar/rebaixar em $transaction).
+ 
+//   [A2] status x servidorId do Ticket: em_atendimento/respondido/pendente/encerrado
+//        exigem servidorId; em_analise/aberto/cancelado têm servidorId null;
+//        nada encerra sem servidor.
+ 
+//   [A3] "atual" das tabelas de ligação = linha com saiuEm NULL (só UMA por ticket).
+//        Toda troca de servidor/núcleo: atualiza a coluna "atual" no Ticket E fecha a
+//        linha antiga E abre a nova, tudo na MESMA transação.
+ 
+//   [A4] Todo núcleo DEVE ter um titular; no máx. 1 suplente. O banco permite o buraco
+//        transitório (núcleo sem titular); a aplicação alerta.
+ 
+//   [A5] Suplente exerce PODERES de chefia só enquanto houver Afastamento ATIVO do titular
+//        (nunca depende do enum de disponibilidade — férias != "ausente do balcão").
+ 
+//   [A6] "Excluir" núcleo/servidor = desativar (ativo=false). Delete real é exceção rara.
+ 
+//   [A7] Validação de formato de numeroExterno (SEI/SIMPROC/...) é na APLICAÇÃO, não no banco.
+// ============================================================================
+ 
+generator client {
+  provider = "prisma-client"
+  output   = "../../backend/generated"
+}
+ 
+datasource db {
+  provider = "postgresql"
+}
+ 
+// ════════════════════════════════ ENUMS ════════════════════════════════
+ 
+enum Nivel {
+  usuario
+  servidor
+  admin
+}
+ 
+// Status da CONTA (pode logar?) — não confundir com disponibilidade/presença/afastamento.
+enum StatusConta {
+  ativa
+  bloqueada
+}
+ 
+enum PapelNucleo {
+  atendente
+  titular
+  suplente
+}
+ 
+enum Disponibilidade {
+  disponivel
+  ocupado
+  ausente
+}
+ 
+enum StatusTicket {
+  em_analise     // órfão de núcleo, aguardando um CHEFE triar. Chat congelado.
+  aberto         // na fila de um núcleo, aguardando um servidor PUXAR. Sem servidor.
+  em_atendimento // um servidor assumiu. Bola com o servidor.
+  respondido     // servidor respondeu; bola com o usuário.
+  pendente       // travado em terceiros (SEI etc.). Só o servidor põe aqui.
+  encerrado      // final imutável após atendimento. Reabrir = novo ticket.
+  cancelado      // final imutável antes da atribuição; servidorId permanece null.
+}
+ 
+enum PrioridadeTicket {
+  baixa
+  media
+  alta
+  urgente
+}
+ 
+enum EncerradoPor {
+  servidor
+  usuario
+  admin
+  automatico
+}
+ 
+enum TipoRemetente {
+  usuario
+  servidor
+  sistema
+}
+ 
+// Canal da mensagem: assíncrono (registro formal do ticket) x tempo real (sessão ao vivo).
+enum Canal {
+  assincrono
+  tempo_real
+}
+
+enum StatusSessaoTempoReal {
+  solicitada
+  ativa
+  recusada
+  expirada
+  encerrada
+}
+ 
+enum StatusConviteObservador {
+  pendente
+  aceito
+  recusado
+}
+
+enum StatusTriagem {
+  em_andamento
+  resolvida_no_bot
+  abandonada // expira em ~15 min de inatividade (via ultimaAtividadeEm)
+  escalada   // pediu humano, aguardando identificação
+  promovida  // virou Ticket
+}
+ 
+enum SistemaExterno {
+  SEI
+  SIMPROC
+  CAC
+  SIP
+  DIARIO_OFICIAL
+}
+ 
+// ═══════════════════════════ ENTIDADES BASE ════════════════════════════
+ 
+// Todo Usuario nasce de cadastro/login. nivel=servidor => existe um Servidor [A1].
+model Usuario {
+  id                Int         @id @default(autoincrement())
+  nome              String      @db.VarChar(100)
+  email             String      @unique @db.VarChar(100)
+  senha             String // hash bcrypt (sempre obrigatório)
+  emailVerificadoEm DateTime?   @db.Timestamptz
+  afiliacao         String?     @db.VarChar(100)
+  nivel             Nivel       @default(usuario)
+  statusConta       StatusConta @default(ativa) // pode logar? — independente de Servidor.ativo
+  criadoEm          DateTime    @default(now()) @db.Timestamptz
+  atualizadoEm      DateTime    @updatedAt @db.Timestamptz
+ 
+  servidor       Servidor? // 1:1 opcional — existe só quando nivel=servidor [A1]
+  tickets        Ticket[]
+  mensagens      Mensagem[]
+  sessoesSolicitadas SessaoTempoReal[] @relation("SessoesSolicitadas")
+  sessoesAceitas     SessaoTempoReal[] @relation("SessoesAceitas")
+  triagens       Triagem[]
+  notificacoes   Notificacao[]
+  ticketsObserva TicketObservador[] // convites recebidos e aceitos
+  convitesObservadorEnviados TicketObservador[] @relation("ConvitesObservadorEnviados")
+ 
+  @@map("usuarios")
+}
+ 
+model Nucleo {
+  id           Int      @id @default(autoincrement())
+  nome         String   @db.VarChar(100)
+  sigla        String   @unique @db.VarChar(50)
+  email        String   @unique @db.VarChar(100)
+  descricao    String? // "problemas associados" exibidos no "i" de informação
+  ativo        Boolean  @default(true) // [A6] "excluir" = ativo=false (pré-condição: núcleo vazio)
+  criadoEm     DateTime @default(now()) @db.Timestamptz
+  atualizadoEm DateTime @updatedAt @db.Timestamptz
+ 
+  servidores       NucleoServidor[]
+  respostasRapidas RespostaRapida[]
+  assuntos         Assunto[]
+  ticketsAtuais    Ticket[]         @relation("NucleoAtual") // coluna "núcleo atual" do Ticket
+  historicoTickets TicketNucleo[] // histórico de passagens por este núcleo
+  triagens         Triagem[]
+ 
+  @@map("nucleos")
+}
+ 
+// Perfil profissional de quem tem nivel=servidor. ativo=false rebaixa sem apagar (preserva histórico).
+model Servidor {
+  id              Int             @id @default(autoincrement())
+  usuarioId       Int             @unique
+  usuario         Usuario         @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  cargo           String          @db.VarChar(100)
+  matricula       String?         @unique @db.VarChar(50)
+  ativo           Boolean         @default(true)
+  disponibilidade Disponibilidade @default(ausente) // nasce "ausente": abre o balcão ativamente
+  criadoEm        DateTime        @default(now()) @db.Timestamptz
+  atualizadoEm    DateTime        @updatedAt @db.Timestamptz
+ 
+  nucleos          NucleoServidor[]
+  ticketsAtuais    Ticket[]         @relation("ServidorAtual") // coluna "servidor atual" do Ticket
+  historicoTickets TicketServidor[] // histórico de atendimentos (auditoria: quem ASSUMIU)
+  afastamentos     Afastamento[]
+ 
+  @@map("servidores")
+}
+ 
+model Ticket {
+  id Int @id @default(autoincrement())
+ 
+  usuarioId Int
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+ 
+  assuntoId Int?
+  assunto   Assunto? @relation(fields: [assuntoId], references: [id], onDelete: SetNull)
+ 
+  nucleoId Int?
+  nucleo   Nucleo? @relation("NucleoAtual", fields: [nucleoId], references: [id], onDelete: Restrict)
+ 
+  servidorId Int?
+  servidor   Servidor? @relation("ServidorAtual", fields: [servidorId], references: [id], onDelete: SetNull)
+ 
+  titulo     String           @db.VarChar(100)
+  descricao  String?
+  status     StatusTicket     @default(em_analise)
+  prioridade PrioridadeTicket @default(media)
+ 
+  encerradoEm  DateTime?     @db.Timestamptz
+  encerradoPor EncerradoPor? // como fechou (servidor/usuario/automatico) — p/ BI
+  canceladoEm   DateTime?     @db.Timestamptz
+ 
+  // Reabertura: um ticket encerrado gera outro, referenciando o original.
+  ticketReferenciaId Int?
+  ticketReferencia   Ticket?  @relation("Reabertura", fields: [ticketReferenciaId], references: [id], onDelete: SetNull)
+  reaberturas        Ticket[] @relation("Reabertura")
+ 
+  solicitacaoTempoRealEm DateTime? @db.Timestamptz // quando o tempo real foi pedido dentro do ticket
+ 
+  criadoEm     DateTime @default(now()) @db.Timestamptz
+  atualizadoEm DateTime @updatedAt @db.Timestamptz
+ 
+  mensagens           Mensagem[]
+  anexos              Anexo[]
+  sessoesTempoReal SessaoTempoReal[]
+  observadores        TicketObservador[]
+  historicoServidores TicketServidor[]
+  historicoNucleos    TicketNucleo[]
+  referenciasExternas ReferenciaExterna[]
+  notificacoes        Notificacao[]
+  triagem             Triagem?
+ 
+  @@index([nucleoId, status]) // fila por núcleo, filtrada por status
+  @@index([servidorId])
+  @@index([usuarioId])
+  @@index([status]) // fila de análise = tickets status=em_analise
+  @@map("tickets")
+}
+ 
+// ═══════════════════════════ NÚCLEO DO FLUXO ═══════════════════════════
+ 
+// Junção Servidor <-> Núcleo, com PAPEL (chefe = titular|suplente).
+model NucleoServidor {
+  id           Int         @id @default(autoincrement())
+  nucleoId     Int
+  nucleo       Nucleo      @relation(fields: [nucleoId], references: [id], onDelete: Cascade)
+  servidorId   Int
+  servidor     Servidor    @relation(fields: [servidorId], references: [id], onDelete: Cascade)
+  papel        PapelNucleo @default(atendente)
+  criadoEm     DateTime    @default(now()) @db.Timestamptz
+  atualizadoEm DateTime    @updatedAt @db.Timestamptz
+ 
+  @@unique([nucleoId, servidorId])
+  @@index([servidorId])
+  // [A4] "1 titular por núcleo" e "no máx. 1 suplente" são regras de aplicação.
+  @@map("nucleo_servidor")
+}
+ 
+// Assunto do ticket: carrega o núcleo-destino e a prioridade padrão (herdados na criação).
+model Assunto {
+  id               Int              @id @default(autoincrement())
+  nome             String           @unique @db.VarChar(120)
+  nucleoId         Int?
+  nucleo           Nucleo?          @relation(fields: [nucleoId], references: [id], onDelete: SetNull)
+  prioridadePadrao PrioridadeTicket @default(media)
+
+  // Se preenchido, o assunto exige uma referência externa deste sistema.
+  // Ex.: SEI -> o formulário pede o número do processo SEI.
+  sistemaExterno   SistemaExterno?
+
+  ativo            Boolean          @default(true)
+  criadoEm         DateTime         @default(now()) @db.Timestamptz
+  atualizadoEm     DateTime         @updatedAt @db.Timestamptz
+ 
+  tickets Ticket[]
+ 
+  @@map("assuntos")
+}
+ 
+model Mensagem {
+  id            Int           @id @default(autoincrement())
+  ticketId      Int
+  ticket        Ticket        @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  usuarioId     Int?
+  usuario       Usuario?      @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+  conteudo      String
+  tipoRemetente TipoRemetente
+  canal         Canal         @default(assincrono) // assíncrono (registro) x tempo_real (ao vivo) [Modelo B]
+  vistoEm       DateTime?     @db.Timestamptz // "visto pelo destinatário" (auditoria de quem ATUOU é TicketServidor)
+  criadoEm      DateTime      @default(now()) @db.Timestamptz
+  atualizadoEm  DateTime      @updatedAt @db.Timestamptz
+ 
+  anexos Anexo[]
+ 
+  @@index([ticketId])
+  @@index([usuarioId]) // consulta "mensagens por autor" (auditoria)
+  @@map("mensagens")
+}
+
+model SessaoTempoReal {
+  id              Int                   @id @default(autoincrement())
+  ticketId        Int
+  ticket          Ticket                @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  solicitadoPorId Int
+  solicitadoPor   Usuario               @relation("SessoesSolicitadas", fields: [solicitadoPorId], references: [id], onDelete: Cascade)
+
+  aceitaPorId     Int?
+  aceitaPor       Usuario?              @relation("SessoesAceitas", fields: [aceitaPorId], references: [id], onDelete: SetNull)
+
+  status          StatusSessaoTempoReal @default(solicitada)
+  solicitadaEm    DateTime              @default(now()) @db.Timestamptz
+  expiraEm        DateTime?             @db.Timestamptz
+  aceitaEm        DateTime?             @db.Timestamptz
+  encerradaEm     DateTime?             @db.Timestamptz
+  atualizadoEm    DateTime              @updatedAt @db.Timestamptz
+
+  @@index([ticketId])
+  @@index([status])
+  @@map("sessoes_tempo_real")
+}
+
+
+model TicketObservador {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  criadoEm  DateTime @default(now()) @db.Timestamptz
+  status StatusConviteObservador @default(pendente)
+  respondidoEm DateTime? @db.Timestamptz
+  convidadoPorId Int?
+  convidadoPor Usuario? @relation("ConvitesObservadorEnviados", fields: [convidadoPorId], references: [id], onDelete: SetNull)
+
+  @@unique([ticketId, usuarioId])
+  @@index([usuarioId, status])
+  @@map("ticket_observadores")
+}
+ 
+// ══════════════════════ HISTÓRICO E AUDITORIA ══════════════════════════
+ 
+// Histórico de atendimentos: quem ASSUMIU o ticket (saiuEm NULL = servidor atual) [A3].
+model TicketServidor {
+  id          Int       @id @default(autoincrement())
+  ticketId    Int
+  ticket      Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  servidorId  Int
+  servidor    Servidor  @relation(fields: [servidorId], references: [id], onDelete: Restrict) // preserva auditoria
+  entrouEm    DateTime  @default(now()) @db.Timestamptz
+  saiuEm      DateTime? @db.Timestamptz // NULL = servidor atual
+  motivoSaida String? // texto livre; vira enum depois (assumiu-outro/ferias/transferencia/encerrou)
+ 
+  @@index([ticketId])
+  @@index([servidorId])
+  @@map("ticket_servidor")
+}
+ 
+// Histórico de passagens do ticket por núcleos (saiuEm NULL = núcleo atual) [A3].
+model TicketNucleo {
+  id       Int       @id @default(autoincrement())
+  ticketId Int
+  ticket   Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  nucleoId Int
+  nucleo   Nucleo    @relation(fields: [nucleoId], references: [id], onDelete: Restrict)
+  entrouEm DateTime  @default(now()) @db.Timestamptz
+  saiuEm   DateTime? @db.Timestamptz // NULL = núcleo atual
+  motivo   String? // texto livre; enum depois
+ 
+  @@index([ticketId])
+  @@index([nucleoId])
+  @@map("ticket_nucleo")
+}
+ 
+// Afastamento formal do servidor (dispara a suplência de chefia) [A5].
+model Afastamento {
+  id           Int      @id @default(autoincrement())
+  servidorId   Int
+  servidor     Servidor @relation(fields: [servidorId], references: [id], onDelete: Cascade)
+  inicio       DateTime @db.Timestamptz
+  fim          DateTime @db.Timestamptz
+  tipo         String? // texto livre (ferias/licenca/outro); enum depois
+  criadoEm     DateTime @default(now()) @db.Timestamptz
+  atualizadoEm DateTime @updatedAt @db.Timestamptz
+ 
+  @@index([servidorId])
+  @@map("afastamentos")
+}
+ 
+// Respostas prontas por núcleo (casamento por palavras-chave no bot).
+model RespostaRapida {
+  id            Int      @id @default(autoincrement())
+  nucleoId      Int
+  nucleo        Nucleo   @relation(fields: [nucleoId], references: [id], onDelete: Cascade)
+  pergunta      String
+  resposta      String
+  palavrasChave Json? // JSONB
+  ativo         Boolean  @default(true)
+  criadoEm      DateTime @default(now()) @db.Timestamptz
+  atualizadoEm  DateTime @updatedAt @db.Timestamptz
+ 
+  @@index([nucleoId])
+  @@map("respostas_rapidas")
+}
+ 
+// Sessão anônima do chatbot; ao ser PROMOVIDA, liga-se a um usuário e a um ticket.
+model Triagem {
+  id                Int           @id @default(autoincrement())
+  sessionToken      String        @unique // UUID anônimo (limpo na anonimização)
+  nucleoId          Int? // "Não tenho certeza" -> deságua na fila de análise
+  nucleo            Nucleo?       @relation(fields: [nucleoId], references: [id], onDelete: SetNull)
+  caminho           Json? // JSONB — opções percorridas (FAQ plana OU árvore)
+  status            StatusTriagem @default(em_andamento)
+  ultimaAtividadeEm DateTime      @default(now()) @db.Timestamptz // expira em ~15 min
+ 
+  usuarioId Int? // preenchido só na PROMOÇÃO
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+  ticketId  Int?     @unique // aponta p/ o ticket nascido dela
+  ticket    Ticket?  @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+ 
+  criadoEm     DateTime @default(now()) @db.Timestamptz
+  atualizadoEm DateTime @updatedAt @db.Timestamptz
+ 
+  @@index([status])
+  @@index([nucleoId])
+  @@map("triagens")
+}
+ 
+// ═════════════════════ TABELAS COMPLEMENTARES ══════════════════════════
+ 
+// Referência a processos de sistemas de terceiros (SEI/SIMPROC/...). Formato validado na app [A7].
+model ReferenciaExterna {
+  id             Int            @id @default(autoincrement())
+  ticketId       Int
+  ticket         Ticket         @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  sistemaExterno SistemaExterno
+  numeroExterno  String         @db.VarChar(100)
+  criadoEm       DateTime       @default(now()) @db.Timestamptz
+ 
+  @@index([ticketId])
+  @@map("referencias_externas")
+}
+ 
+// Arquivo anexado à solicitação original do Ticket OU a uma Mensagem.
+// Regra XOR: exatamente um entre ticketId e mensagemId deve estar preenchido.
+// O Prisma não expressa CHECK no schema; a migration adiciona anexos_parent_xor.
+model Anexo {
+  id Int @id @default(autoincrement())
+
+  ticketId Int?
+  ticket   Ticket? @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  mensagemId Int?
+  mensagem   Mensagem? @relation(fields: [mensagemId], references: [id], onDelete: Cascade)
+
+  nomeArquivo String   @db.VarChar(255)
+  caminho     String   // chave relativa no storage; nunca URL pública
+  tipoMime    String   @db.VarChar(100)
+  tamanho     Int      // bytes
+  criadoEm    DateTime @default(now()) @db.Timestamptz
+
+  @@index([ticketId])
+  @@index([mensagemId])
+  @@map("anexos")
+}
+ 
+// Notificações persistentes do usuário.
+// O Socket apenas entrega a novidade em tempo real; o banco é a fonte da verdade.
+model Notificacao {
+  id        Int       @id @default(autoincrement())
+
+  usuarioId Int
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  // Opcional: permite que a UI navegue ao ticket sem persistir URL arbitrária.
+  ticketId  Int?
+  ticket    Ticket?   @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+
+  tipo      String    @db.VarChar(50)
+
+  // Toda notificação possui título curto e conteúdo resumido.
+  titulo    String    @db.VarChar(120)
+  conteudo  String    @db.VarChar(500)
+
+  // Usado por notificações temporárias (ex.: solicitação de tempo real).
+  expiraEm  DateTime? @db.Timestamptz
+
+  lidaEm    DateTime? @db.Timestamptz
+  criadoEm  DateTime  @default(now()) @db.Timestamptz
+
+  @@index([usuarioId, lidaEm])
+  @@index([usuarioId, criadoEm])
+  @@index([usuarioId, expiraEm])
+  @@index([ticketId])
+  @@map("notificacoes")
+}

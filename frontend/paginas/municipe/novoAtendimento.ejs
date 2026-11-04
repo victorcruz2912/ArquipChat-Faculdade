@@ -1,0 +1,224 @@
+<main class="conteudo novo-ticket">
+  <a href="<%= url('/homeUsuario') %>" class="novo-ticket-voltar">
+    <i class="bi bi-arrow-left"></i>
+    Voltar aos atendimentos
+  </a>
+
+  <header class="novo-ticket-cabecalho">
+    <div>
+      <span class="novo-ticket-eyebrow">Atendimento</span>
+      <h1>Novo chamado</h1>
+      <p>
+        Selecione o assunto e descreva sua solicitação.
+        O sistema encaminhará o chamado automaticamente.
+      </p>
+    </div>
+  </header>
+
+  <form id="formNovoTicket" class="novo-ticket-layout" novalidate>
+    <div class="novo-ticket-principal">
+
+      <section class="novo-ticket-card">
+        <div class="novo-ticket-secao-titulo">
+          <span class="novo-ticket-passo">1</span>
+          <div>
+            <h2>Solicitante</h2>
+            <p>O chamado será registrado em seu nome.</p>
+          </div>
+        </div>
+
+        <div class="solicitante-cartao">
+          <div class="solicitante-avatar" id="solicitanteAvatar">—</div>
+          <div>
+            <strong id="solicitanteNome">Carregando…</strong>
+            <span id="solicitanteEmail"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="novo-ticket-card">
+        <div class="novo-ticket-secao-titulo">
+          <span class="novo-ticket-passo">2</span>
+          <div>
+            <h2>Classificação</h2>
+            <p>O assunto define automaticamente o destino e a prioridade inicial.</p>
+          </div>
+        </div>
+
+        <label class="campo-form campo-form-largo">
+          <span>Assunto *</span>
+          <select id="assuntoTicket" required>
+            <option value="">Selecione o assunto…</option>
+          </select>
+          <small>Escolha a opção que melhor representa sua solicitação.</small>
+        </label>
+
+        <div class="encaminhamento-card" id="encaminhamentoCard" hidden>
+          <div class="encaminhamento-icone">
+            <i class="bi bi-diagram-3"></i>
+          </div>
+
+          <div class="encaminhamento-conteudo">
+            <span class="encaminhamento-rotulo">Encaminhamento automático</span>
+            <strong id="encaminhamentoTitulo">—</strong>
+            <p id="encaminhamentoTexto"></p>
+          </div>
+
+          <span class="badge badge-cinza" id="prioridadeAssunto">Média</span>
+        </div>
+
+        <div id="blocoReferenciaExterna" class="referencia-bloco" hidden>
+          <label class="campo-form campo-form-largo">
+            <span id="rotuloReferenciaExterna">Referência externa *</span>
+
+            <input
+              type="text"
+              id="numeroExterno"
+              maxlength="100"
+              autocomplete="off"
+            >
+
+            <small id="ajudaReferenciaExterna">
+              Informe o identificador relacionado a esta solicitação.
+            </small>
+          </label>
+
+          <div class="referencia-feedback" id="feedbackReferencia" hidden></div>
+        </div>
+      </section>
+
+      <section class="novo-ticket-card">
+        <div class="novo-ticket-secao-titulo">
+          <span class="novo-ticket-passo">3</span>
+          <div>
+            <h2>Solicitação</h2>
+            <p>Resuma o problema e depois descreva os detalhes.</p>
+          </div>
+        </div>
+
+        <label class="campo-form campo-form-largo">
+          <span>Título *</span>
+          <input
+            type="text"
+            id="tituloTicket"
+            required
+            minlength="3"
+            maxlength="100"
+            placeholder="Ex.: Não consigo acessar o processo informado"
+          >
+          <small><span id="contadorTitulo">0</span>/100 caracteres</small>
+        </label>
+
+        <label class="campo-form campo-form-largo">
+          <span>Descrição *</span>
+          <textarea
+            id="descricaoTicket"
+            required
+            rows="8"
+            maxlength="5000"
+            placeholder="Descreva o que está acontecendo, o que você esperava e, se houver, a mensagem de erro apresentada."
+          ></textarea>
+          <small><span id="contadorDescricao">0</span>/5000 caracteres</small>
+        </label>
+      </section>
+
+      <section class="novo-ticket-card">
+        <div class="novo-ticket-secao-titulo">
+          <span class="novo-ticket-passo">4</span>
+          <div>
+            <h2>Documentos</h2>
+            <p>Anexe evidências ou documentos que ajudem a contextualizar sua solicitação.</p>
+          </div>
+        </div>
+
+        <div class="novo-ticket-anexos-toolbar">
+          <button
+            type="button"
+            class="btn-anexar-documento"
+            id="btnAnexarTicket"
+            aria-controls="inputAnexosTicket"
+            aria-describedby="ajudaAnexosTicket"
+          >
+            <i class="bi bi-paperclip" aria-hidden="true"></i>
+            Anexar documento
+          </button>
+
+          <span class="novo-ticket-anexos-ajuda" id="ajudaAnexosTicket">
+            PDF, PNG ou JPG · até 10 MiB por arquivo · máximo de 3
+          </span>
+
+          <input
+            type="file"
+            id="inputAnexosTicket"
+            accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+            multiple
+            hidden
+          >
+        </div>
+
+        <div
+          id="listaAnexosTicket"
+          class="anexos-selecionados"
+          aria-live="polite"
+          hidden
+        ></div>
+      </section>
+
+      <p class="erro-form novo-ticket-erro" id="erroNovoTicket" role="alert"></p>
+
+      <div class="novo-ticket-acoes">
+        <a href="<%= url('/homeUsuario') %>" class="btn-secundario">Cancelar</a>
+
+        <button type="submit" class="btn-primario" id="btnEnviarTicket">
+          <i class="bi bi-send"></i>
+          Enviar chamado
+        </button>
+      </div>
+    </div>
+
+    <aside class="novo-ticket-resumo" aria-label="Resumo do novo chamado">
+      <div class="novo-ticket-resumo-sticky">
+        <span class="novo-ticket-eyebrow">Resumo</span>
+        <h2>Seu chamado</h2>
+
+        <dl class="resumo-chamado">
+          <div>
+            <dt>Assunto</dt>
+            <dd id="resumoAssunto">Não selecionado</dd>
+          </div>
+
+          <div>
+            <dt>Destino</dt>
+            <dd id="resumoDestino">Será definido pelo assunto</dd>
+          </div>
+
+          <div>
+            <dt>Prioridade inicial</dt>
+            <dd id="resumoPrioridade">—</dd>
+          </div>
+
+          <div id="resumoReferenciaLinha" hidden>
+            <dt id="resumoReferenciaRotulo">Referência</dt>
+            <dd id="resumoReferencia">—</dd>
+          </div>
+
+          <div>
+            <dt>Documentos</dt>
+            <dd id="resumoAnexos">Nenhum anexo</dd>
+          </div>
+        </dl>
+
+        <div class="resumo-observacao">
+          <i class="bi bi-info-circle"></i>
+          <p>
+            Você não precisa escolher um núcleo.
+            O encaminhamento é definido pelo assunto selecionado.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </form>
+</main>
+
+<!-- Helper compartilhado: carregado antes do JS específico da página pelo layout. -->
+<script src="<%= assetVersionado('/javascript/helpers/anexos.js') %>"></script>

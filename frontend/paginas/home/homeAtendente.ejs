@@ -1,0 +1,73 @@
+<main class="conteudo painel-atendente">
+  <div class="home-layout">
+
+    <div class="home-principal">
+      <header class="cabecalho painel-cabecalho">
+        <div>
+          <h1>Painel de Atendimento</h1>
+          <p>Assuma e acompanhe os atendimentos da fila.</p>
+        </div>
+
+        <label class="disponibilidade" data-estado="disponivel">
+          <span class="disponibilidade-rotulo">Disponibilidade</span>
+          <span class="disponibilidade-ponto" aria-hidden="true"></span>
+          <select id="disponibilidade">
+            <option value="disponivel">Disponível</option>
+            <option value="ocupado">Ocupado</option>
+            <option value="ausente">Ausente</option>
+          </select>
+          <i class="bi bi-chevron-down disponibilidade-seta" aria-hidden="true"></i>
+        </label>
+      </header>
+
+      <section class="resumo" id="resumoTickets" aria-label="Resumo dos atendimentos"></section>
+
+      <section class="painel-tickets" aria-live="polite">
+        <div class="painel-filtros">
+          <div class="chips" role="group" aria-label="Filtrar por ciclo de vida">
+            <button type="button" class="chip" data-ciclo="novo" aria-pressed="false">Novos</button>
+            <button type="button" class="chip" data-ciclo="atribuido" aria-pressed="false">Atribuídos</button>
+            <button type="button" class="chip" data-ciclo="abandonado" aria-pressed="false">Parados</button>
+          </div>
+        </div>
+
+        <!-- Rolagem horizontal em telas estreitas, sem estourar a página -->
+        <div class="tabela-rolagem">
+          <!-- roles explícitos: no modo card as linhas viram display:block,
+               e alguns navegadores descartam a semântica de tabela nesse caso -->
+          <table class="tabela-tickets" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th class="col-id" role="columnheader">ID</th>
+                <th class="col-titulo" role="columnheader">Título</th>
+                <th class="col-assunto" role="columnheader">Assunto</th>
+                <th class="col-requerente" role="columnheader">Requerente</th>
+                <th class="col-atendente" role="columnheader">Atendente</th>
+                <th class="col-status" role="columnheader">Status</th>
+                <th class="col-data" role="columnheader">Data</th>
+                <th class="col-acoes" role="columnheader">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="listaTickets" role="rowgroup"></tbody>
+          </table>
+        </div>
+
+        <p id="estadoCarregando" class="estado">Carregando fila…</p>
+        <p id="estadoVazio" class="estado" hidden>Nenhum atendimento na fila.</p>
+      </section>
+    </div>
+
+    <aside class="fila-analise">
+      <div class="fila-esteira" aria-hidden="true"></div>
+      <div class="fila-conteudo">
+        <header class="fila-cabecalho">
+          <h2>Em análise</h2>
+          <span class="fila-legenda" id="filaLegenda">Aguardando triagem</span>
+        </header>
+        <div class="fila-cards" id="filaCards"></div>
+        <p class="fila-vazia" id="filaVazia" hidden>Nenhum atendimento em análise.</p>
+      </div>
+    </aside>
+
+  </div>
+</main>

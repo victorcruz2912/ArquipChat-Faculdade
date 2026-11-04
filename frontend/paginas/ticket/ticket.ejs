@@ -1,0 +1,441 @@
+<main class="conteudo-ticket">
+  <!-- Estado de carregamento / erro do cabeçalho -->
+  <div
+    id="ticketCarregando"
+    class="ticket-card ticket-estado-carregando"
+    aria-live="polite"
+  >
+    <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+    <span>Carregando atendimento…</span>
+  </div>
+
+  <div id="ticketConteudoCabecalho" class="ticket-layout" hidden>
+    <!-- CARD 1: identidade do chamado -->
+    <header class="ticket-card ticket-hero">
+      <div class="ticket-hero-identidade">
+        <div class="ticket-hero-selos">
+          <span class="ticket-numero" id="ticketNumero">#—</span>
+          <span class="ticket-selo ticket-selo-cinza" id="ticketStatus">—</span>
+          <span class="ticket-hero-protocolo">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            Protocolo Oficial
+          </span>
+        </div>
+
+        <h1 class="ticket-titulo" id="ticketTitulo">Atendimento</h1>
+      </div>
+
+      <div class="ticket-menu">
+        <button
+          type="button"
+          class="ticket-menu-botao"
+          id="ticketMenuBotao"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="ticketMenuLista"
+          aria-label="Mais ações do atendimento"
+        >
+          <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+        </button>
+
+        <div
+          class="ticket-menu-lista"
+          id="ticketMenuLista"
+          role="menu"
+          hidden
+        ></div>
+      </div>
+    </header>
+
+    <div class="ticket-coluna-conversa">
+  <!-- CARD 5: linha do tempo + conversa -->
+  <section class="ticket-card ticket-conversa-card">
+    <header class="ticket-conversa-cabecalho">
+      <i class="bi bi-clock-history" aria-hidden="true"></i>
+      <h2>Linha do Tempo &amp; Conversa</h2>
+      <button
+        type="button"
+        class="conversa-atualizar"
+        id="btnAtualizarConversa"
+        aria-label="Atualização disponível. Carregar conversa"
+        hidden
+      >
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+        Atualização disponível — Ver conversa
+      </button>
+    </header>
+
+    <!-- Timeline só usa ticketAtual + mensagensAtuais, sem repetir GETs. -->
+    <details class="ticket-timeline" id="ticketTimeline">
+      <summary class="ticket-timeline-resumo">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        Eventos do atendimento
+        <span class="ticket-timeline-contagem" id="timelineContagem">0</span>
+      </summary>
+      <ol class="ticket-timeline-lista" id="linhaTempo" aria-label="Eventos cronológicos do atendimento">
+        <li class="ticket-timeline-vazia">Carregando eventos…</li>
+      </ol>
+    </details>
+
+    <!-- Janela de mensagens com rolagem própria: a página não cresce com a conversa -->
+    <div class="conversa-janela">
+      <div
+        id="conversaRolagem"
+        class="conversa-rolagem"
+        role="region"
+        aria-label="Histórico de mensagens"
+        tabindex="0"
+      >
+        <div id="threadMensagens" class="thread" aria-live="polite"></div>
+
+        <div id="estadoConversa" class="estado-conversa">
+          <span class="estado-conversa-icone" aria-hidden="true">
+            <i class="bi bi-chat-square"></i>
+          </span>
+          <div>
+            <strong>Carregando conversa…</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aparece só quando chega mensagem e o usuário está lendo o histórico -->
+      <button type="button" class="conversa-novas" id="btnNovasMensagens" hidden>
+        <i class="bi bi-arrow-down" aria-hidden="true"></i>
+        Nova mensagem
+      </button>
+    </div>
+
+    <section class="responder bloqueado" id="areaResponder">
+      <p class="responder-trava" id="compositorTrava">
+        <i class="bi bi-lock" aria-hidden="true"></i>
+        <span id="compositorTravaTexto">Carregando permissões…</span>
+      </p>
+
+      <label class="visually-hidden" for="campoResposta">
+        Responder ao atendimento
+      </label>
+
+      <textarea
+        id="campoResposta"
+        rows="3"
+        placeholder="Escreva sua resposta…"
+        maxlength="5000"
+        disabled
+      ></textarea>
+
+      <div
+        id="listaAnexosSelecionados"
+        class="anexos-selecionados"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <div class="responder-anexos-ajuda" id="anexosAjuda">
+        PDF, PNG ou JPG · até 10 MiB por arquivo · máximo de 3
+      </div>
+
+      <div class="responder-acoes">
+        <div class="responder-ferramentas" aria-label="Ferramentas da resposta">
+          <button
+            type="button"
+            id="btnAnexar"
+            disabled
+            title="Anexar arquivo"
+            aria-label="Anexar arquivo"
+            aria-controls="inputAnexos"
+            aria-describedby="anexosAjuda"
+          >
+            <i class="bi bi-paperclip" aria-hidden="true"></i>
+          </button>
+
+          <input
+            type="file"
+            id="inputAnexos"
+            accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+            multiple
+            hidden
+            disabled
+          >
+
+          <!-- TODO: formatação e respostas rápidas ainda não existem -->
+          <button type="button" disabled title="Negrito (em breve)" aria-label="Negrito">
+            <i class="bi bi-type-bold" aria-hidden="true"></i>
+          </button>
+          <button type="button" disabled title="Respostas rápidas (em breve)" aria-label="Respostas rápidas">
+            <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <small class="erro-form" id="erroResposta" role="alert"></small>
+
+        <button type="button" id="btnResponder" class="btn-responder" disabled>
+          <span id="btnResponderTexto">Enviar Resposta</span>
+        </button>
+      </div>
+    </section>
+  </section>
+
+  <!-- Barra de ação: ticket na fila, sem responsável -->
+  <section
+    class="ticket-card ticket-barra-acao"
+    id="ticketBarraAssumir"
+    hidden
+    aria-label="Assumir atendimento"
+  >
+    <div class="ticket-barra-acao-texto">
+      <span class="ticket-barra-acao-icone" aria-hidden="true">
+        <i class="bi bi-shield-check"></i>
+      </span>
+      <div>
+        <strong>Este atendimento ainda não foi assumido</strong>
+        <p>Você pode consultar todo o contexto e histórico antes de assumir a responsabilidade.</p>
+      </div>
+    </div>
+
+    <div class="ticket-barra-acao-botoes">
+      <button type="button" class="btn-secundario" id="btnTransferirTicket">
+        Transferir ticket
+      </button>
+
+      <button type="button" class="btn-assumir" id="btnAssumirTicket">
+        <i class="bi bi-hand-index-thumb" aria-hidden="true"></i>
+        Assumir atendimento
+      </button>
+    </div>
+  </section>
+    </div>
+
+    <aside class="ticket-sidebar" aria-label="Informações gerais">
+      <h2 class="ticket-sidebar-titulo">Informações gerais</h2>
+    <!-- CARD 2: metadados -->
+    <section class="ticket-card ticket-metadados" aria-label="Dados do chamado">
+      <div class="ticket-meta">
+        <span class="ticket-meta-icone" aria-hidden="true">
+          <i class="bi bi-folder2-open"></i>
+        </span>
+        <dl class="ticket-meta-texto">
+          <dt>Assunto</dt>
+          <dd id="ticketAssunto">—</dd>
+        </dl>
+      </div>
+
+      <div class="ticket-meta">
+        <span class="ticket-meta-icone" aria-hidden="true">
+          <i class="bi bi-filter-left"></i>
+        </span>
+        <dl class="ticket-meta-texto">
+          <dt>Prioridade</dt>
+          <dd id="ticketPrioridade">—</dd>
+        </dl>
+      </div>
+
+      <div class="ticket-meta">
+        <span class="ticket-meta-icone" aria-hidden="true">
+          <i class="bi bi-building"></i>
+        </span>
+        <dl class="ticket-meta-texto">
+          <dt>Núcleo</dt>
+          <dd id="ticketNucleo">—</dd>
+        </dl>
+      </div>
+
+      <div class="ticket-meta">
+        <span class="ticket-meta-icone" aria-hidden="true">
+          <i class="bi bi-clock"></i>
+        </span>
+        <dl class="ticket-meta-texto">
+          <dt>Aberto em</dt>
+          <dd id="ticketAbertoEm">—</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CARDS 3 e 4: solicitante + atendimento -->
+    <section
+      class="ticket-contexto-grid"
+      id="ticketPessoas"
+      hidden
+      aria-label="Participantes do atendimento"
+    >
+      <article class="ticket-card ticket-contexto-bloco">
+        <header class="ticket-bloco-cabecalho">
+          <h2 class="ticket-secao-eyebrow">Solicitante</h2>
+          <span class="ticket-selo ticket-selo-verde" id="ticketSolicitanteSelo" hidden></span>
+        </header>
+
+        <div id="ticketSolicitante" class="ticket-pessoa-conteudo"></div>
+      </article>
+
+      <article class="ticket-card ticket-contexto-bloco">
+        <header class="ticket-bloco-cabecalho">
+          <h2 class="ticket-secao-eyebrow">Atendimento</h2>
+          <span class="ticket-selo ticket-selo-ambar" id="ticketAtendimentoSelo" hidden></span>
+        </header>
+
+        <div id="ticketAtendimento" class="ticket-pessoa-conteudo"></div>
+      </article>
+    </section>
+
+    <!-- Acompanhamento opcional: convites exigem aceite antes do acesso. -->
+    <section class="ticket-card ticket-observadores" id="ticketObservadoresSecao" hidden>
+      <header class="ticket-bloco-cabecalho">
+        <h2 class="ticket-secao-eyebrow">Observadores:</h2>
+        <button type="button" class="ticket-observadores-convidar" id="btnConvidarObservador"
+          aria-label="Convidar observador" title="Convidar observador" hidden>
+          <i class="bi bi-eye" aria-hidden="true"></i> Convidar
+        </button>
+      </header>
+      <div id="ticketObservadoresLista" class="ticket-observadores-lista" aria-live="polite"></div>
+    </section>
+
+    <!-- Só aparece quando há referências -->
+    <section
+      class="ticket-card ticket-subsecao"
+      id="ticketReferenciasSecao"
+      hidden
+    >
+      <header class="ticket-bloco-cabecalho">
+        <h2 class="ticket-secao-eyebrow">Referências externas</h2>
+      </header>
+
+      <div id="ticketReferencias" class="ticket-referencias"></div>
+    </section>
+
+    <!-- Só aparece quando há descrição -->
+    <section class="ticket-card ticket-subsecao" id="ticketDescricaoSecao" hidden>
+      <header class="ticket-bloco-cabecalho">
+        <h2 class="ticket-secao-eyebrow">Solicitação original</h2>
+      </header>
+
+      <p class="ticket-descricao" id="ticketDescricao"></p>
+    </section>
+
+    <section class="ticket-card ticket-subsecao" id="ticketAnexosSecao" hidden>
+      <header class="ticket-bloco-cabecalho">
+        <h2 class="ticket-secao-eyebrow">Documentos da solicitação</h2>
+        <span class="ticket-selo ticket-selo-cinza" id="ticketAnexosContagem"></span>
+      </header>
+
+      <div id="ticketAnexos" class="anexos-persistidos"></div>
+    </section>
+    </aside>
+  </div>
+</main>
+
+<!-- Painel retrátil de tempo real -->
+<aside class="painel-tempo-real recolhido" id="painelTempoReal">
+  <button class="painel-aba" id="abaTempoReal" type="button">
+    Tempo real
+  </button>
+
+  <div class="painel-corpo">
+    <header class="tr-cabecalho">
+      <div class="tr-atendente">
+        <span class="tr-avatar">
+          <i class="bi bi-chat-dots-fill"></i>
+        </span>
+
+        <div class="tr-dados">
+          <h5>Conversa ao vivo</h5>
+          <span class="tr-status">
+            <span class="tr-status-online"></span>
+            Tempo real
+          </span>
+        </div>
+      </div>
+
+      <button
+        class="tr-fechar"
+        id="fecharTempoReal"
+        type="button"
+        aria-label="Fechar conversa ao vivo"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </header>
+
+    <div class="tr-estado" id="trEstado"></div>
+
+    <div class="tr-chat" id="trChat">
+      <div class="tr-mensagens" id="trMensagens"></div>
+
+      <footer class="tr-rodape">
+        <div
+          id="trAnexosSelecionados"
+          class="anexos-selecionados tr-anexos-selecionados"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <small
+          id="trErroMensagem"
+          class="tr-erro-mensagem"
+          role="alert"
+          aria-live="polite"
+        ></small>
+
+        <div class="tr-entrada">
+          <button
+            class="tr-anexar"
+            id="trAnexar"
+            type="button"
+            disabled
+            aria-label="Anexar arquivo à conversa ao vivo"
+            title="Anexar arquivo"
+            aria-controls="trInputAnexos"
+          >
+            <i class="bi bi-paperclip"></i>
+          </button>
+
+          <input
+            type="file"
+            id="trInputAnexos"
+            accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+            multiple
+            hidden
+            disabled
+          >
+
+          <input
+            type="text"
+            id="trCampo"
+            placeholder="Mensagem ao vivo…"
+            maxlength="5000"
+            disabled
+          >
+
+          <button
+            class="tr-enviar"
+            id="trEnviar"
+            type="button"
+            disabled
+            aria-label="Enviar mensagem ao vivo"
+          >
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </div>
+
+        <span class="tr-anexos-ajuda">
+          PDF, PNG ou JPG · até 10 MiB · máximo de 3
+        </span>
+      </footer>
+    </div>
+  </div>
+</aside>
+
+<dialog id="modalConvidarObservador" class="ticket-observadores-modal" aria-labelledby="tituloConvidarObservador">
+  <form method="dialog" class="ticket-observadores-form">
+    <header class="ticket-bloco-cabecalho">
+      <h2 id="tituloConvidarObservador">Convidar observador</h2>
+      <button type="submit" class="ticket-observadores-fechar" aria-label="Fechar">×</button>
+    </header>
+    <p>Pesquise pelo nome. A pessoa só terá acesso depois de aceitar o convite.</p>
+    <label for="buscarObservador">Nome do usuário ou servidor</label>
+    <input id="buscarObservador" type="search" autocomplete="off" minlength="3"
+      placeholder="Digite pelo menos 3 caracteres…" />
+    <div id="resultadoBuscaObservador" class="ticket-observadores-resultados" aria-live="polite"></div>
+  </form>
+</dialog>
+
+<!-- Helper compartilhado por ticket, novo atendimento e tempo real. -->
+<script src="<%= assetVersionado('/javascript/helpers/anexos.js') %>"></script>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof titulo !== 'undefined' ? titulo : 'ArquipChat' %></title>
+  <meta name="arquip-base-path" content="<%= basePath %>">
+  <meta name="arquip-api-base" content="<%= url('/api') %>">
+  <meta name="arquip-socket-path" content="<%= socketPath %>">
+
+  <link rel="stylesheet" href="<%= assetVersionado('/css/layout/base.css') %>">
+  <link rel="stylesheet" href="<%= assetVersionado('/css/bootstrap.min.css') %>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <% (typeof cssComponentes !== 'undefined' ? cssComponentes : []).forEach(function (css) { %>
+    <link rel="stylesheet" href="<%= assetVersionado(css) %>">
+  <% }); %>
+  <% if (typeof cssPagina !== 'undefined' && cssPagina) { %>
+    <link rel="stylesheet" href="<%= assetVersionado(cssPagina) %>">
+  <% } %>
+</head>
+
+<body class="pagina-<%= typeof page !== 'undefined' ? page : '' %>">
+
+  <%- body %>
+
+  <!-- Configuração global de caminhos do frontend -->
+  <script>
+    function obterConfigArquip(nome, fallback = '') {
+      return (
+        document.querySelector(
+          `meta[name="${nome}"]`
+        )?.content ||
+        fallback
+      );
+    }
+
+    window.ARQUIP_CONFIG =
+      Object.freeze({
+        basePath:
+          obterConfigArquip(
+            'arquip-base-path'
+          ),
+
+        apiBase:
+          obterConfigArquip(
+            'arquip-api-base',
+            '/api'
+          ),
+
+        socketPath:
+          obterConfigArquip(
+            'arquip-socket-path',
+            '/socket.io'
+          ),
+      });
+
+    window.arquipUrl =
+      function (caminho = '') {
+        const base =
+          window.ARQUIP_CONFIG
+            ?.basePath ||
+          '';
+
+        if (!caminho) {
+          return base || '/';
+        }
+
+        if (
+          /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(
+            caminho
+          ) ||
+          caminho.startsWith('#') ||
+          caminho.startsWith('mailto:') ||
+          caminho.startsWith('tel:')
+        ) {
+          return caminho;
+        }
+
+        const normalizado =
+          caminho.startsWith('/')
+            ? caminho
+            : `/${caminho}`;
+
+        if (
+          base &&
+          (
+            normalizado === base ||
+            normalizado.startsWith(
+              `${base}/`
+            )
+          )
+        ) {
+          return normalizado;
+        }
+
+        return `${base}${normalizado}`;
+      };
+  </script>
+
+  <script src="<%= assetVersionado('/javascript/bootstrap.bundle.min.js') %>"></script>
+  
+  <% (typeof jsPagina !== 'undefined' ? jsPagina : []).forEach(function (js) { %>
+    <script src="<%= assetVersionado(js) %>"></script>
+  <% }); %>
+
+</body>
+
+</html>

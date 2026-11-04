@@ -1,0 +1,61 @@
+<aside class="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-marca">
+      <img class="sidebar-brasao" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>" alt="Logo do Arquivo Público"
+        onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'bi bi-bank2 sidebar-brasao-fallback'}))">
+      <span class="sidebar-marca-texto">Arquip<span class="texto-chat">Chat</span></span>
+    </div>
+    <a href="<%= url('/homeAtendente') %>" class="sidebar-fila" data-sidebar-rota title="Painel de atendimento">
+      <i class="bi bi-layout-text-window-reverse" aria-hidden="true"></i><span>Painel de atendimento</span>
+    </a>
+    <div class="sidebar-rolagem">
+      <div class="sidebar-titulo">ATENDIMENTOS</div>
+      <nav class="sidebar-menu" aria-label="Atendimentos do núcleo">
+        <a href="<%= url('/homeAtendente') %>?visao=meus" class="sidebar-link" data-sidebar-rota title="Tickets atribuídos a mim"><i class="bi bi-person-check" aria-hidden="true"></i><span>Meus chamados</span></a>
+        <a href="<%= url('/homeAtendente') %>?visao=fila" class="sidebar-link" data-sidebar-rota title="Chamados abertos, aguardando responsável"><i class="bi bi-inbox" aria-hidden="true"></i><span>Fila do núcleo</span></a>
+        <a href="<%= url('/homeAtendente') %>?visao=respondido" class="sidebar-link" data-sidebar-rota title="Chamados respondidos"><i class="bi bi-reply" aria-hidden="true"></i><span>Aguardando retorno</span></a>
+        <a href="<%= url('/homeAtendente') %>?visao=pendente" class="sidebar-link" data-sidebar-rota title="Chamados pendentes"><i class="bi bi-hourglass" aria-hidden="true"></i><span>Pendentes</span></a>
+        <a href="<%= url('/homeAtendente') %>?visao=encerrado" class="sidebar-link" data-sidebar-rota title="Histórico de chamados encerrados"><i class="bi bi-archive" aria-hidden="true"></i><span>Encerrados</span></a>
+      </nav>
+      <div class="sidebar-titulo">COLABORAÇÃO</div>
+      <nav class="sidebar-menu" aria-label="Colaboração">
+        <span class="sidebar-link sidebar-link-planejado" title="Lista de tickets aceitos como observador; será criada futuramente"><i class="bi bi-eye" aria-hidden="true"></i><span>Acompanhando <small>Em breve</small></span></span>
+      </nav>
+      <div class="sidebar-titulo">CONSULTAS</div>
+      <nav class="sidebar-menu" aria-label="Diretórios">
+        <a href="<%= url('/usuarios') %>" class="sidebar-link" data-sidebar-rota title="Consultar usuários"><i class="bi bi-people" aria-hidden="true"></i><span>Usuários</span></a>
+        <a href="<%= url('/nucleos') %>" class="sidebar-link" data-sidebar-rota title="Consultar núcleos"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Núcleos</span></a>
+        <a href="<%= url('/servidores') %>" class="sidebar-link" data-sidebar-rota title="Consultar servidores"><i class="bi bi-person-badge" aria-hidden="true"></i><span>Servidores</span></a>
+      </nav>
+      <div class="sidebar-titulo">GESTÃO</div>
+      <div class="sidebar-menu" aria-label="Próximas funcionalidades">
+        <span class="sidebar-link sidebar-link-planejado" title="Fluxo de triagem previsto para a Meta 7"><i class="bi bi-diagram-2" aria-hidden="true"></i><span>Triagem <small>Meta 7</small></span></span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-link sidebar-acao" data-sidebar-notificacoes title="Abrir notificações">
+        <i class="bi bi-bell" aria-hidden="true"></i><span>Notificações</span>
+      </button>
+      <button type="button" class="sidebar-link sidebar-acao" data-sidebar-ajuda title="Ajuda e orientações">
+        <i class="bi bi-question-circle" aria-hidden="true"></i><span>Ajuda e orientações</span>
+      </button>
+      <button type="button" class="sidebar-recolher" id="toggleSidebar" title="Recolher menu" aria-label="Recolher menu">
+        <i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>
+      </button>
+    </div>
+    <dialog class="sidebar-ajuda-dialog" id="sidebarAjudaDialog" aria-labelledby="sidebarAjudaTitulo">
+      <div class="sidebar-ajuda-cabecalho">
+        <h2 id="sidebarAjudaTitulo">Como funciona o ArquipChat?</h2>
+        <button type="button" class="sidebar-ajuda-fechar" data-sidebar-fechar-ajuda aria-label="Fechar ajuda"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <p>Abra um atendimento, acompanhe o andamento na sua página inicial e consulte a conversa sempre que precisar.</p>
+      <dl>
+        <dt>Em análise</dt><dd>O chamado aguarda encaminhamento.</dd>
+        <dt>Em atendimento</dt><dd>Um servidor está responsável pelo caso.</dd>
+        <dt>Respondido</dt><dd>Há uma resposta registrada no atendimento.</dd>
+        <dt>Pendente</dt><dd>O atendimento aguarda providências para prosseguir.</dd>
+        <dt>Encerrado</dt><dd>O atendimento foi concluído.</dd>
+      </dl>
+      <p>Convites para acompanhar chamados aparecem na central de notificações. Ao aceitar, você pode visualizar o atendimento, sem ganhar permissão de resposta.</p>
+    </dialog>
+  </aside>
+  

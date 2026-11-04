@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../recursos/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../recursos/css/chat.css">
+    <title>Chatbot</title>
+</head>
+
+<body>
+    <main class="container-atendimento">
+        <div class="card-atendimento">
+            <header class="cabecalho-atendimento">
+                <div class="informacoes-atendente">
+                    <div class="foto-atendente">
+                        <img src="../recursos/imagens/atendente-arquivo.png" alt="ArquipChat">
+                    </div>
+                    <div class="dados-atendente">
+                        <h5>ArquipChat</h5>
+                        <span class="status-atendente">
+                            <span class="status-online"></span>
+                            Assistente online • responde na hora
+                        </span>
+                    </div>
+                </div>
+                <div class="acoes-atendimento">
+                    <button class="botao-icone" type="button">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </header>
+
+
+            <section class="corpo-atendimento">
+                <div class="separador-data">
+                    <hr>
+                    <span>HOJE</span>
+                    <hr>
+                </div>
+                <div class="lista-mensagens">
+                    <div class="mensagem-atendente">
+                        <div class="foto-mensagem">
+                            <img src="../recursos/imagens/atendente-arquivo.png" alt="ArquipChat">
+                        </div>
+                        <div class="conteudo-atendente">
+                            <div class="balao-atendente">
+                                <p>
+                                    <strong>Olá! 👋</strong><br>
+                                    Sou o ArquipChat. Posso ajudar com documentos, financeiro, suporte técnico ou
+                                    encaminhar você para um atendente.
+                                </p>
+                            </div>
+                            <span class="hora-mensagem" id="hora-mensagem"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="acoes-rapidas">
+                <button class="btn-acao">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Documentos
+                </button>
+                <button class="btn-acao">
+                    <i class="bi bi-cash-coin"></i>
+                    Financeiro
+                </button>
+                <button class="btn-acao">
+                    <i class="bi bi-tools"></i>
+                    Suporte Técnico
+                </button>
+                <button class="btn-acao">
+                    <i class="bi bi-person-badge"></i>
+                    Falar com Atendente
+                </button>
+            </section>
+
+
+            <footer class="rodape-atendimento">
+                <div class="entrada-mensagem">
+                    <input type="text" class="form-control" placeholder="Chat temporariamente indisponível" disabled>
+
+                    <button class="botao-enviar" type="button" disabled>
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </main>
+    <script src="../recursos/javascript/bootstrap.min.js"></script>
+    <script src="../recursos/javascript/triagem.js"></script>
+</body>
+
+
+</html>

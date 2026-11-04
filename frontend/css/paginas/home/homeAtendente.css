@@ -1,0 +1,1077 @@
+/* ============================================================
+   homeAtendente.css — específico do Painel do Atendente.
+
+   Tudo fica sob .painel-atendente (classe no <main>): o listagem.css
+   é compartilhado com a home do cidadão e não deve ser alterado por
+   esta tela. O prefixo também dá especificidade para vencer as regras
+   genéricas de lá sem precisar de !important.
+
+   Estrutura: .home-layout contém
+     .home-principal  → cabeçalho, resumo e tabela (reserva a faixa da fila
+                        com margin-right)
+     .fila-analise    → esteira "Em análise", painel fixo na borda direita
+   ============================================================ */
+
+.home-layout {
+  display: block;
+}
+
+.home-principal {
+  min-width: 0;
+}
+
+.painel-atendente {
+  --painel-card: var(--fundo-conteudo);
+  --painel-borda: var(--borda-suave);
+  --painel-sutil: var(--fundo-pagina);
+  --painel-azul-fundo: var(--fundo-secao);
+  --painel-azul-texto: var(--azul-contorno);
+  --painel-raio: 14px;
+  --painel-sombra: 0 1px 2px rgba(0, 7, 45, .04), 0 6px 18px rgba(0, 7, 45, .04);
+
+  --painel-verde-fundo: #e7f8ee;
+  --painel-verde-texto: var(--tom-verde-600);
+  --painel-ambar-fundo: #fef6dc;              /* TODO(DS) */
+  --painel-ambar-texto: #b45309;              /* TODO(DS) */
+  --painel-ambar-icone: #f59e0b;              /* TODO(DS) */
+}
+
+/*
+ * tokens.css define o tema escuro em [data-theme="dark"]; a app usa
+ * [data-bs-theme="dark"]. Até unificar, repetimos aqui os valores do DS.
+ */
+[data-bs-theme="dark"] .painel-atendente {
+  --fundo-conteudo: #172033;
+  --fundo-pagina: #101820;
+  --texto-principal: #f8fafc;
+  --texto-secundario: #c7d0dd;
+  --texto-suave: #9ba7b8;
+  --borda-suave: rgba(255, 255, 255, .14);
+  --azul-profissional: #f8fafc;               /* título do painel */
+  --tom-azul-100: rgba(8, 129, 200, .32);     /* anel de foco */
+
+  --painel-azul-fundo: rgba(8, 129, 200, .16);
+  --painel-azul-texto: var(--tom-azul-300);
+  --painel-sombra: 0 1px 2px rgba(0, 0, 0, .3);
+
+  --painel-verde-fundo: rgba(34, 197, 94, .16);
+  --painel-verde-texto: #75d69c;
+  --painel-ambar-fundo: rgba(245, 158, 11, .16);
+  --painel-ambar-texto: #fbbf24;
+  --painel-ambar-icone: #fbbf24;
+}
+
+.painel-atendente [hidden] {
+  display: none !important;
+}
+
+/* Gilroy: uma família por peso. Pedir bold gera negrito sintético. */
+.painel-atendente h1,
+.painel-atendente h2,
+.painel-atendente strong,
+.painel-atendente th {
+  font-weight: normal;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.painel-atendente .painel-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.painel-atendente .painel-cabecalho h1 {
+  margin: 0 0 6px;
+  color: var(--azul-profissional);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fonte-tamanho-heading-md);
+  line-height: var(--fonte-altura-heading-md);
+  letter-spacing: -.02em;
+}
+
+.painel-atendente .painel-cabecalho p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: var(--fonte-tamanho-corpo);
+  line-height: var(--fonte-altura-corpo);
+}
+
+/* ---------- Disponibilidade (caixa com ponto de status) ---------- */
+
+.painel-atendente .disponibilidade {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 10px;
+  background: var(--painel-card);
+  box-shadow: var(--painel-sombra);
+  cursor: pointer;
+  transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.painel-atendente .disponibilidade:focus-within {
+  border-color: var(--azul-arquip);
+  box-shadow: 0 0 0 3px var(--tom-azul-100);
+}
+
+.painel-atendente .disponibilidade-rotulo {
+  color: var(--texto-suave);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-minima);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.painel-atendente .disponibilidade-ponto {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--tom-neutro-400);
+}
+
+.painel-atendente .disponibilidade[data-estado="disponivel"] .disponibilidade-ponto {
+  background: var(--verde-ambiente);
+}
+
+.painel-atendente .disponibilidade[data-estado="ocupado"] .disponibilidade-ponto {
+  background: var(--painel-ambar-icone);
+}
+
+.painel-atendente .disponibilidade select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 120px;
+  height: 38px;
+  padding: 0 28px 0 0;    /* espaço para a seta */
+  border: 0;
+  background: transparent;
+  color: var(--texto-principal);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-secundario);
+  cursor: pointer;
+}
+
+.painel-atendente .disponibilidade select:focus {
+  outline: none;
+}
+
+.painel-atendente .disponibilidade select:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* As <option> abrem no menu nativo do sistema: fundo explícito no escuro. */
+.painel-atendente .disponibilidade option {
+  background: var(--painel-card);
+  color: var(--texto-principal);
+}
+
+.painel-atendente .disponibilidade-seta {
+  position: absolute;
+  right: 12px;
+  color: var(--texto-secundario);
+  font-size: .8rem;
+  pointer-events: none; /* o clique atravessa até o select */
+}
+
+/* ---------- Cards de resumo ---------- */
+
+.painel-atendente .resumo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.painel-atendente .resumo-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px 22px;
+  border: 1px solid var(--painel-borda);
+  border-radius: var(--painel-raio);
+  background: var(--painel-card);
+  box-shadow: var(--painel-sombra);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.painel-atendente .resumo-card:hover {
+  border-color: var(--tom-azul-200);
+}
+
+.painel-atendente .resumo-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tom-azul-100);
+}
+
+/* Borda de 2px sem "pular" o layout: o 1px extra vira sombra interna. */
+.painel-atendente .resumo-card.ativo {
+  border-color: var(--azul-arquip);
+  box-shadow: inset 0 0 0 1px var(--azul-arquip), var(--painel-sombra);
+}
+
+.painel-atendente .resumo-icone {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  font-size: 1.25rem;
+}
+
+.painel-atendente .resumo-azul .resumo-icone {
+  background: var(--painel-azul-fundo);
+  color: var(--azul-arquip);
+}
+
+.painel-atendente .resumo-ambar .resumo-icone {
+  background: var(--painel-ambar-fundo);
+  color: var(--painel-ambar-icone);
+}
+
+.painel-atendente .resumo-verde .resumo-icone {
+  background: var(--painel-verde-fundo);
+  color: var(--verde-ambiente);
+}
+
+.painel-atendente .resumo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.painel-atendente .resumo-valor {
+  color: var(--texto-principal);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fonte-tamanho-heading-sm);
+  line-height: var(--fonte-altura-heading-sm);
+}
+
+.painel-atendente .resumo-rotulo {
+  color: var(--texto-secundario);
+  font-size: var(--fonte-tamanho-secundario);
+  line-height: var(--fonte-altura-secundario);
+}
+
+/* ---------- Painel da tabela ---------- */
+
+.painel-atendente .painel-tickets {
+  /* Os cortes medem a própria seção: a esteira ao lado também ocupa espaço. */
+  container: tickets / inline-size;
+  overflow: hidden; /* cantos arredondados também na tabela */
+  border: 1px solid var(--painel-borda);
+  border-radius: var(--painel-raio);
+  background: var(--painel-card);
+  box-shadow: var(--painel-sombra);
+}
+
+.painel-atendente .painel-filtros {
+  padding: 24px 24px 22px;
+  border-bottom: 1px solid var(--painel-borda);
+}
+
+.painel-atendente .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.painel-atendente .chip {
+  padding: 7px 20px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 999px;
+  background: var(--painel-card);
+  color: var(--texto-principal);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-secundario);
+  line-height: var(--fonte-altura-secundario);
+  cursor: pointer;
+  transition: border-color var(--transicao-padrao), background var(--transicao-padrao);
+}
+
+.painel-atendente .chip:hover {
+  border-color: var(--tom-neutro-300);
+  background: var(--painel-sutil);
+}
+
+.painel-atendente .chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tom-azul-100);
+}
+
+.painel-atendente .chip.ativo {
+  border-color: var(--tom-neutro-400);
+  background: var(--painel-sutil);
+  box-shadow: 0 1px 3px rgba(0, 7, 45, .08);
+}
+
+.painel-atendente .tabela-rolagem {
+  overflow-x: auto;
+}
+
+.painel-atendente .tabela-tickets {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.painel-atendente .tabela-tickets th {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--painel-borda);
+  background: transparent;
+  color: var(--texto-suave);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-minima);
+  letter-spacing: .06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.painel-atendente .tabela-tickets td {
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--painel-borda);
+  background: transparent;
+  color: var(--texto-principal);
+  font-size: var(--fonte-tamanho-secundario);
+  line-height: var(--fonte-altura-secundario);
+  vertical-align: middle;
+}
+
+.painel-atendente .tabela-tickets th:first-child,
+.painel-atendente .tabela-tickets td:first-child {
+  padding-left: 24px;
+}
+
+.painel-atendente .tabela-tickets th:last-child,
+.painel-atendente .tabela-tickets td:last-child {
+  padding-right: 24px;
+}
+
+.painel-atendente .tabela-tickets tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- Neutraliza regras genéricas do listagem.css ----------
+   O compartilhado fixa altura de célula, pinta a borda esquerda
+   (pulsando nos novos) e esconde colunas por media query. Esta tela
+   tem as próprias regras para isso; sem este bloco elas se somam. */
+
+.painel-atendente .tabela-tickets {
+  border-spacing: 0;
+}
+
+.painel-atendente .tabela-tickets td {
+  height: auto;
+}
+
+.painel-atendente .tabela-tickets .linha-ticket td:first-child {
+  border-left: 0;
+  animation: none;
+}
+
+/* Visíveis enquanto for tabela; só a faixa média decide o que sai */
+.painel-atendente .tabela-tickets .col-pessoa,
+.painel-atendente .tabela-tickets .col-requerente,
+.painel-atendente .tabela-tickets .col-atendente,
+.painel-atendente .tabela-tickets .col-data {
+  display: table-cell;
+}
+
+.painel-atendente .resumo-card:hover,
+.painel-atendente .resumo-card:active {
+  transform: none;
+}
+
+.painel-atendente .linha-ticket {
+  cursor: pointer;
+  transition: background var(--transicao-padrao);
+}
+
+.painel-atendente .linha-ticket:hover td {
+  background: var(--painel-sutil);
+}
+
+/* Ticket recente ainda sem dono: marca discreta na borda esquerda */
+.painel-atendente .ticket-novo td:first-child {
+  box-shadow: inset 3px 0 0 var(--azul-arquip);
+}
+
+/* Só existem para as faixas estreitas */
+.painel-atendente .titulo-assunto,
+.painel-atendente .btn-acao-texto {
+  display: none;
+}
+
+/* Colunas */
+.painel-atendente .col-id {
+  width: 1%;
+  color: var(--texto-suave);
+  font-family: var(--fonte-apoio);
+  white-space: nowrap;
+}
+
+.painel-atendente td.col-id {
+  color: var(--texto-suave);
+}
+
+.painel-atendente .col-titulo {
+  min-width: 200px;
+}
+
+.painel-atendente .col-titulo strong {
+  display: block;
+  color: var(--texto-principal);
+  font-family: var(--fonte-subtitulo);
+  font-size: var(--fonte-tamanho-secundario);
+  line-height: var(--fonte-altura-secundario);
+}
+
+.painel-atendente td.col-assunto {
+  min-width: 170px;
+  color: var(--texto-secundario);
+}
+
+.painel-atendente .col-pessoa,
+.painel-atendente .col-requerente,
+.painel-atendente .col-atendente {
+  font-family: var(--fonte-lista);
+  white-space: nowrap;
+}
+
+.painel-atendente td.col-data {
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.painel-atendente .col-acoes {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.painel-atendente .tabela-tickets th.col-acoes {
+  text-align: right;
+}
+
+.painel-atendente .sem-valor {
+  color: var(--texto-suave);
+}
+
+.painel-atendente .pessoa-voce {
+  color: var(--azul-arquip);
+  font-family: var(--fonte-apoio);
+}
+
+/* ---------- Gangorra (de quem é a vez) ---------- */
+
+.painel-atendente .ticket-vez {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 5px;
+  background: var(--painel-sutil);
+  color: var(--texto-secundario);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-minima);
+  line-height: var(--fonte-altura-minima);
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.painel-atendente .ticket-vez.vez-atendente {
+  border-color: var(--painel-borda);
+  background: var(--painel-sutil);
+  color: var(--texto-secundario);
+}
+
+.painel-atendente .ticket-vez.vez-voce {
+  border-color: color-mix(in srgb, var(--azul-arquip) 22%, transparent);
+  background: var(--painel-azul-fundo);
+  color: var(--painel-azul-texto);
+}
+
+/* ---------- Selos de status ----------
+   Mesmas classes do listagem.css, escopadas. Cores explícitas porque
+   a .badge do Bootstrap pinta o texto de branco por padrão. */
+
+.painel-atendente .col-status .badge {
+  display: inline-block;
+  max-width: 110px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-caption);
+  font-weight: normal;
+  line-height: var(--fonte-altura-caption);
+  text-align: left;
+  white-space: normal; /* "Em atendimento" quebra em duas linhas, como no mockup */
+}
+
+.painel-atendente .col-status .badge-azul {
+  background: var(--painel-azul-fundo);
+  color: var(--painel-azul-texto);
+}
+
+.painel-atendente .col-status .badge-verde {
+  background: var(--painel-verde-fundo);
+  color: var(--painel-verde-texto);
+}
+
+.painel-atendente .col-status .badge-ambar {
+  background: var(--painel-ambar-fundo);
+  color: var(--painel-ambar-texto);
+}
+
+.painel-atendente .col-status .badge-cinza {
+  background: var(--painel-sutil);
+  color: var(--texto-suave);
+}
+
+/* ---------- Botões de ação ---------- */
+
+.painel-atendente .btn-assumir {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--azul-arquip);
+  color: var(--texto-sobre-escuro);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-caption);
+  line-height: var(--fonte-altura-caption);
+  cursor: pointer;
+  transition: background var(--transicao-padrao), transform var(--transicao-padrao);
+}
+
+[data-bs-theme="dark"] .painel-atendente .btn-assumir {
+  color: #ffffff; /* --texto-sobre-escuro vira navy no escuro do DS */
+}
+
+.painel-atendente .btn-assumir:hover:not(:disabled) {
+  background: var(--azul-contorno);
+}
+
+.painel-atendente .btn-assumir:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.painel-atendente .btn-assumir:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.painel-atendente .btn-acao {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background var(--transicao-padrao), color var(--transicao-padrao);
+}
+
+.painel-atendente .btn-acao:hover {
+  background: var(--painel-azul-fundo);
+  color: var(--azul-arquip);
+}
+
+.painel-atendente .btn-assumir:focus-visible,
+.painel-atendente .btn-acao:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tom-azul-100);
+}
+
+/* ---------- Estados ---------- */
+
+.painel-atendente .estado {
+  margin: 0;
+  padding: 28px 24px;
+  color: var(--texto-suave);
+  font-size: var(--fonte-tamanho-secundario);
+  text-align: center;
+}
+
+.painel-atendente .estado.erro {
+  color: #b91c1c; /* TODO(DS) */
+}
+
+[data-bs-theme="dark"] .painel-atendente .estado.erro {
+  color: #f19999;
+}
+
+/* ---------- Fila de análise (painel fixo à direita) ----------
+   Mesmo tamanho da primeira versão: 320px, colado na borda direita, da
+   base do header até o fim da tela. No HTML ela fica dentro do
+   .home-layout, mas como é fixed não ocupa espaço no fluxo; quem abre
+   a faixa é o margin-right do .home-principal. */
+
+.painel-atendente .fila-analise {
+  position: fixed;
+  top: var(--altura-header, 64px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  height: calc(100vh - var(--altura-header, 64px));
+  overflow: hidden;
+  border-left: 1px solid var(--painel-borda);
+  background: linear-gradient(180deg, var(--painel-azul-fundo) 0%, var(--painel-sutil) 100%);
+  box-shadow: -10px 0 28px rgba(0, 7, 45, .05);
+}
+
+@keyframes esteira {
+  from {
+    background-position: center 0;
+  }
+
+  to {
+    background-position: center 32px;
+  }
+}
+
+/* Fundo animado da esteira (decorativo, aria-hidden no HTML).
+   A imagem vem de --esteira-imagem; sem ela, a camada fica vazia. */
+.painel-atendente .fila-esteira {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--esteira-imagem, none);
+  background-repeat: repeat-y;
+  background-position: center 0;
+  animation: esteira 1.6s linear infinite;
+}
+
+.painel-atendente .fila-conteudo {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  padding: 24px 20px 28px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--painel-borda) transparent;
+}
+
+/* Cabeçalho: título, selo "ao vivo" e uma linha separando da lista */
+.painel-atendente .fila-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--painel-borda);
+}
+
+.painel-atendente .fila-cabecalho h2 {
+  margin: 0;
+  color: var(--texto-principal);
+  font-family: var(--fonte-subtitulo);
+  font-size: var(--fonte-tamanho-subtitulo);
+  letter-spacing: -.01em;
+}
+
+.painel-atendente .fila-legenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 999px;
+  background: var(--painel-card);
+  color: var(--texto-secundario);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-caption);
+  line-height: var(--fonte-altura-caption);
+}
+
+.painel-atendente .fila-legenda::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--azul-arquip);
+  animation: fila-pulso 2s ease-out infinite;
+}
+
+@keyframes fila-pulso {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--azul-arquip) 45%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+/* Cards numerados pela posição na fila (01, 02, ...) */
+.painel-atendente .fila-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  counter-reset: fila;
+}
+
+.painel-atendente .fila-card {
+  position: relative;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 52px 14px 18px;
+  border: 1px solid var(--painel-borda);
+  border-radius: 12px;
+  background: var(--painel-card);
+  box-shadow: 0 1px 2px rgba(0, 7, 45, .05), 0 4px 14px rgba(8, 129, 200, .08);
+  cursor: pointer;
+  transition: transform var(--transicao-padrao), box-shadow var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+/* Barra de destaque à esquerda, recuada para não brigar com o raio */
+.painel-atendente .fila-card::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--azul-arquip);
+}
+
+.painel-atendente .fila-card::before {
+  counter-increment: fila;
+  content: counter(fila, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--texto-suave);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-minima);
+  letter-spacing: .06em;
+}
+
+.painel-atendente .fila-card:hover {
+  transform: translateX(-3px);
+  border-color: color-mix(in srgb, var(--azul-arquip) 35%, var(--painel-borda));
+  box-shadow: 0 8px 22px rgba(8, 129, 200, .18);
+}
+
+.painel-atendente .fila-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--tom-azul-100);
+}
+
+.painel-atendente .fila-card strong {
+  display: block;
+  color: var(--texto-principal);
+  font-family: var(--fonte-apoio);
+  font-size: var(--fonte-tamanho-secundario);
+  line-height: var(--fonte-altura-secundario);
+}
+
+.painel-atendente .fila-card-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: var(--fonte-tamanho-micro);
+}
+
+.painel-atendente .fila-vazia {
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px dashed var(--painel-borda);
+  border-radius: 12px;
+  color: var(--texto-suave);
+  font-size: var(--fonte-tamanho-secundario);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel-atendente .fila-esteira,
+  .painel-atendente .fila-legenda::before {
+    animation: none;
+  }
+}
+
+/* ---------- Esteira "Em análise" no tema escuro ----------
+   Os tokens de texto deste escopo clareiam no escuro, mas o fundo
+   da esteira (--fundo-secao) não muda: sem isto o título some. */
+
+[data-bs-theme="dark"] .painel-atendente .fila-analise {
+  background: linear-gradient(180deg, #0f1a26 0%, #0c131b 100%);
+  border-color: var(--borda-suave);
+  box-shadow: -10px 0 28px rgba(0, 0, 0, .25);
+}
+
+/* As setas do SVG são navy fixo: invertidas para aparecer no escuro */
+[data-bs-theme="dark"] .painel-atendente .fila-esteira {
+  filter: invert(1);
+}
+
+[data-bs-theme="dark"] .painel-atendente .fila-card {
+  background: var(--fundo-conteudo);
+  border-color: var(--borda-suave);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+[data-bs-theme="dark"] .painel-atendente .fila-cabecalho h2,
+[data-bs-theme="dark"] .painel-atendente .fila-card strong {
+  color: var(--texto-principal);
+}
+
+/* ---------- Responsividade: fila de análise ----------
+   O painel fixo só cabe em telas largas. Abaixo de 1100px ele sai da
+   borda, vira um cartão abaixo do conteúdo e a faixa reservada some. */
+
+@media (max-width: 1100px) {
+  .home-principal {
+    margin-right: 0;
+  }
+
+  .painel-atendente .fila-analise {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    min-height: 300px;
+    margin-top: 20px;
+    border: 1px solid var(--painel-borda);
+    border-radius: var(--painel-raio);
+    box-shadow: var(--painel-sombra);
+  }
+}
+
+/* ---------- Responsividade: tabela de tickets ----------
+   Faixas pela largura da SEÇÃO (container "tickets"):
+   > 960px  tabela completa
+   ≤ 960px  sem a coluna Assunto (ela vai para baixo do título)
+   ≤ 780px  cada linha vira um card                               */
+
+@container tickets (max-width: 960px) {
+  .painel-atendente .col-assunto {
+    display: none;
+  }
+
+  .painel-atendente .titulo-assunto {
+    display: block;
+    margin-top: 2px;
+    color: var(--texto-secundario);
+    font-size: var(--fonte-tamanho-caption);
+    line-height: var(--fonte-altura-caption);
+  }
+
+  .painel-atendente .col-titulo {
+    min-width: 0;
+  }
+
+  /* Nomes podem quebrar linha em vez de empurrar a tabela */
+  .painel-atendente .col-pessoa,
+  .painel-atendente .col-requerente,
+  .painel-atendente .col-atendente {
+    white-space: normal;
+  }
+}
+
+@container tickets (max-width: 780px) {
+  .painel-atendente .painel-filtros {
+    padding: 16px;
+  }
+
+  .painel-atendente .tabela-tickets,
+  .painel-atendente .tabela-tickets tbody,
+  .painel-atendente .tabela-tickets td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Cabeçalho some da tela, mas continua para leitores de tela */
+  .painel-atendente .tabela-tickets thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .painel-atendente .linha-ticket {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--painel-borda);
+  }
+
+  .painel-atendente .tabela-tickets tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .painel-atendente .tabela-tickets td,
+  .painel-atendente .tabela-tickets td:first-child,
+  .painel-atendente .tabela-tickets td:last-child {
+    padding: 0;
+    border: 0;
+  }
+
+  /* Hover e marca de "novo" passam da célula para o card inteiro */
+  .painel-atendente .linha-ticket:hover {
+    background: var(--painel-sutil);
+  }
+
+  .painel-atendente .linha-ticket:hover td {
+    background: transparent;
+  }
+
+  .painel-atendente .ticket-novo td:first-child {
+    box-shadow: none;
+  }
+
+  .painel-atendente .ticket-novo {
+    box-shadow: inset 3px 0 0 var(--azul-arquip);
+  }
+
+  /* Linha 1: ID ............ status */
+  .painel-atendente td.col-id {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .painel-atendente td.col-status {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .painel-atendente .col-status .badge {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  /* Linha 2: título + gangorra */
+  .painel-atendente td.col-titulo {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  /* O assunto vira um campo rotulado, então sai de baixo do título */
+  .painel-atendente .titulo-assunto {
+    display: none;
+  }
+
+  /* Campos rotulados: "REQUERENTE ...... Victor Cruz" */
+  .painel-atendente .tabela-tickets td[data-rotulo] {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: right;
+  }
+
+  .painel-atendente td[data-rotulo]::before {
+    content: attr(data-rotulo);
+    flex: 0 0 auto;
+    color: var(--texto-suave);
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-minima);
+    letter-spacing: .06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .painel-atendente .tabela-tickets td.col-assunto {
+    display: flex;
+  }
+
+  /* Ação ocupa a largura toda: alvo de toque confortável */
+  .painel-atendente td.col-acoes {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+
+  .painel-atendente .btn-assumir,
+  .painel-atendente .btn-acao {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .painel-atendente .btn-acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--painel-borda);
+    font-family: var(--fonte-apoio);
+    font-size: var(--fonte-tamanho-caption);
+  }
+
+  .painel-atendente .btn-acao-texto {
+    display: inline;
+  }
+
+  .painel-atendente .estado {
+    padding: 24px 16px;
+  }
+}
+
+/* ---------- Responsividade: cabeçalho e resumo ---------- */
+
+
+@media (max-width: 900px) {
+  .painel-atendente .resumo {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .painel-atendente .resumo-card {
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .painel-atendente .painel-cabecalho h1 {
+    font-size: var(--fonte-tamanho-titulo-mobile);
+    line-height: var(--fonte-altura-titulo-mobile);
+  }
+
+  .painel-atendente .disponibilidade {
+    width: 100%;
+  }
+
+  .painel-atendente .disponibilidade select {
+    flex: 1;
+  }
+}

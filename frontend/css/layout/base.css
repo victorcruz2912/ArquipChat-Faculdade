@@ -1,0 +1,279 @@
+/* =========================================================
+   Tokens ARQUIP /
+   ---------------------------------------------------------
+   Este arquivo concentra decisões visuais reutilizáveis:
+   fontes, cores, espaçamentos, layout e efeitos.
+   ========================================================= */
+
+   @font-face {
+    font-family: "Gilroy Black";
+    src: url("../../recursos/utils/fontes/Gilroy-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gilroy Bold";
+    src: url("../../recursos/utils/fontes/Gilroy-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gilroy Semibold";
+    src: url("../../recursos/utils/fontes/Gilroy-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gilroy Medium";
+    src: url("../../recursos/utils/fontes/Gilroy-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Gilroy Regular";
+    src: url("../../recursos/utils/fontes/Gilroy-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
+Tokens principais
+========================================================= */
+
+:root {
+
+/* =========================================================
+Cores base
+---------------------------------------------------------
+Escala de tons disponíveis no Design System.
+
+A numeração indica intensidade:
+100 = mais claro
+500 = tom base
+900 = mais escuro
+========================================================= */
+
+    /* Tons neutros */
+    --tom-neutro-branco: #ffffff;
+    --tom-neutro-50: #e8f4fc;
+    --tom-neutro-100: #f3f6f9;
+    --tom-neutro-200: #e3e8ef;
+    --tom-neutro-300: #c7d0dd;
+    --tom-neutro-400: #9ba7b8;
+    --tom-neutro-500: #6b7889;
+    --tom-neutro-600: #4a5568;
+    --tom-neutro-700: #323b4d;
+    --tom-neutro-800: #1e2538;
+    --tom-neutro-900: #00072d;
+
+    /* Tons de azul */
+    --tom-azul-100: #c2e2f6;
+    --tom-azul-200: #85c4ed;
+    --tom-azul-300: #47a6e3;
+    --tom-azul-400: #1b92d8;
+    --tom-azul-500: #0881c8;
+    --tom-azul-600: #066ba6;
+    --tom-azul-700: #0056b3;
+
+    /* Tons de verde */
+    --tom-verde-400: #22c55e;
+    --tom-verde-500: #039e56;
+    --tom-verde-600: #027a43;
+
+    /* Tons de verde-água */
+    --tom-agua-400: #2dd4bf;
+    --tom-agua-500: #14b8a6;
+    --tom-agua-600: #0f766e;
+
+    /* Tons auxiliares */
+    --tom-bege-100: #ede8d0;
+    --tom-preto: #000000;
+
+/* =========================================================
+Cores recomendadas por uso
+========================================================= */
+
+    /* Identidade */
+    --azul-arquip: var(--tom-azul-500);
+    --azul-contorno: var(--tom-azul-600);
+    --azul-profissional: var(--tom-neutro-900);
+
+    /* Fundos */
+    
+    --fundo-pagina: var(--tom-neutro-100);
+    --fundo-secao: var(--tom-neutro-50);
+    --fundo-conteudo: var(--tom-neutro-branco);
+    --fundo-conteudo-contraste: #172033;
+    --fundo-card-azul: var(--tom-azul-100);
+    --fundo-contraste: var(--tom-neutro-900);
+    --fundo-componente: var(--fundo-conteudo);
+    --fundo-componente-contraste: var(--fundo-contraste);
+
+    /* Textos */
+
+    --texto-principal: var(--tom-neutro-900);
+    --texto-secundario: var(--tom-neutro-700);
+    --texto-suave: var(--tom-neutro-500);
+    --texto-sobre-escuro: var(--tom-neutro-branco);
+
+    /* Bordas */
+
+    --borda-suave: rgba(0, 7, 45, 0.12);
+
+    --verde-ambiente: var(--tom-verde-500);
+    --verde-sucesso: var(--tom-verde-400);
+    --verde-agua: var(--tom-agua-500);
+
+
+    --branco-header: var(--tom-neutro-branco);
+    --bege-card: var(--tom-bege-100);
+    --cinza-fundo: var(--fundo-pagina);
+    --cinza-footer: var(--tom-neutro-500);
+    --preto-contorno: var(--tom-preto);
+
+    --cor-texto-principal: var(--texto-principal);
+    --cor-texto-secundario: var(--texto-secundario);
+    --cor-texto-suave: var(--texto-suave);
+    --cor-fundo-pagina: var(--fundo-pagina);
+    --cor-fundo-conteudo: var(--fundo-conteudo);
+    --cor-borda-suave: var(--borda-suave);
+
+    /* Fontes */
+
+    --fonte-titulo: "Gilroy Black", system-ui, sans-serif;
+    --fonte-subtitulo: "Gilroy Bold", system-ui, sans-serif;
+    --fonte-apoio: "Gilroy Semibold", system-ui, sans-serif;
+    --fonte-lista: "Gilroy Medium", system-ui, sans-serif;
+    --fonte-texto: "Gilroy Regular", system-ui, sans-serif;
+
+    /* Tipografia */
+
+    --fonte-tamanho-micro: 0.5rem;
+    --fonte-tamanho-minima: 0.625rem;
+    --fonte-tamanho-caption: 0.75rem;
+    --fonte-tamanho-secundario: 0.875rem;
+    --fonte-tamanho-corpo: 1rem;
+    --fonte-tamanho-corpo-destaque: 1.125rem;
+    --fonte-tamanho-subtitulo: 1.25rem;
+    --fonte-tamanho-titulo-mobile: 1.5rem;
+    --fonte-tamanho-heading-sm: 1.875rem;
+    --fonte-tamanho-heading-md: 2.25rem;
+    --fonte-tamanho-hero: 3rem;
+    --fonte-tamanho-destaque-grande: 3.75rem;
+    --fonte-tamanho-landing: 4.5rem;
+    --fonte-tamanho-display: 6rem;
+
+    --fonte-altura-micro: 0.75rem;
+    --fonte-altura-minima: 0.875rem;
+    --fonte-altura-caption: 1rem;
+    --fonte-altura-secundario: 1.25rem;
+    --fonte-altura-corpo: 1.5rem;
+    --fonte-altura-corpo-destaque: 1.625rem;
+    --fonte-altura-subtitulo: 1.75rem;
+    --fonte-altura-titulo-mobile: 2rem;
+    --fonte-altura-heading-sm: 2.375rem;
+    --fonte-altura-heading-md: 2.75rem;
+    --fonte-altura-hero: 3.5rem;
+    --fonte-altura-destaque-grande: 4.25rem;
+    --fonte-altura-landing: 5rem;
+    --fonte-altura-display: 6.5rem;
+
+    /* Layout */
+
+    --container-max: 1350px;
+
+    /* Espaçamentos de fluxo */
+
+    --espaco-paragrafo: 16px;
+    --espaco-bloco: 32px;
+    --espaco-secao: 64px;
+
+    /* Efeitos */
+
+    --sombra-card: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transicao-padrao: 0.25s ease;
+}
+
+/* =========================================================
+Tokens adaptados ao tema escuro
+========================================================= */
+
+[data-bs-theme="dark"] {
+    --fundo-pagina: #131314;
+    --fundo-secao: #1e1f20;
+    --fundo-conteudo: #1e1f20;
+    --fundo-conteudo-contraste: var(--tom-neutro-100);
+    --fundo-card-azul: #2b2c2f;
+    --fundo-contraste: var(--tom-neutro-100);
+    --fundo-componente: #1e1f20;
+    --fundo-componente-contraste: var(--tom-neutro-100);
+
+    --texto-principal: #e3e3e3;
+    --texto-secundario: #c4c7c5;
+    --texto-suave: #8e918f;
+    --texto-sobre-escuro: var(--tom-neutro-900);
+
+    --borda-suave: #333537;
+
+    --azul-arquip: #a8c7fa;
+    --azul-contorno: #79a6fc;
+    --azul-profissional: #1e1f20;
+
+    --branco-header: #1e1f20;
+    --bege-card: #2b2c2f;
+    --cinza-fundo: var(--fundo-pagina);
+    --cinza-footer: #c4c7c5;
+    --preto-contorno: #ffffff;
+
+    --cor-texto-principal: var(--texto-principal);
+    --cor-texto-secundario: var(--texto-secundario);
+    --cor-texto-suave: var(--texto-suave);
+    --cor-fundo-pagina: var(--fundo-pagina);
+    --cor-fundo-conteudo: var(--fundo-conteudo);
+    --cor-borda-suave: var(--borda-suave);
+
+    --sombra-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body {
+font-family: var(--fonte-texto);
+background: var(--fundo-pagina);   
+color: var(--texto-principal);
+}
+
+/* =========================================================
+Layout / estrutura do app (conteúdo, body, main)
+========================================================= */
+
+:root {
+--altura-header: 64px;      
+--largura-sidebar: 260px;   
+}
+
+.app-corpo {
+padding-top: var(--altura-header);
+}
+
+.app-conteudo {
+margin-left: var(--largura-sidebar);
+min-height: calc(100vh - var(--altura-header));
+display: flex;
+flex-direction: column;
+}
+
+.app-conteudo > main {
+flex: 1 1 auto;
+}
+
+@media (max-width: 768px) {
+.app-conteudo { margin-left: 0; }
+}

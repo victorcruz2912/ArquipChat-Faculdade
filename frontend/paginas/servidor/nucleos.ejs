@@ -1,0 +1,358 @@
+<main class="conteudo pagina-nucleos">
+  <header class="cabecalho cabecalho-gerenciamento">
+    <div>
+      <h1>Núcleos</h1>
+      <p>Gerencie a estrutura organizacional, as chefias e a composição das equipes.</p>
+    </div>
+
+    <button type="button" class="btn-primario" id="btnNovoNucleo" hidden>
+      <i class="bi bi-plus-lg"></i>
+      Novo núcleo
+    </button>
+  </header>
+
+  <section class="resumo" id="resumoGerenciar" aria-label="Resumo dos núcleos"></section>
+
+  <section class="painel-tickets painel-nucleos">
+    <div class="painel-filtros filtros-nucleos">
+      <label class="campo-busca">
+        <span class="visualmente-oculto">Buscar núcleo</span>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="filtroBuscaNucleo"
+          placeholder="Buscar por sigla, nome, e-mail ou servidor…"
+          autocomplete="off"
+        >
+      </label>
+
+      <label class="filtro-select">
+        <span>Situação</span>
+        <select id="filtroSituacaoNucleo">
+          <option value="">Todas</option>
+          <option value="ativo">Ativos</option>
+          <option value="inativo">Inativos</option>
+        </select>
+      </label>
+
+      <label class="filtro-select">
+        <span>Estrutura</span>
+        <select id="filtroEstruturaNucleo">
+          <option value="">Todas</option>
+          <option value="sem_titular">Sem titular</option>
+          <option value="sem_suplente">Sem suplente</option>
+          <option value="sem_equipe">Sem equipe</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <p id="estadoCarregando" class="estado">Carregando núcleos…</p>
+
+  <div id="estadoVazioNucleos" class="estado estado-vazio-nucleos" hidden>
+    <i class="bi bi-diagram-3"></i>
+    <strong>Nenhum núcleo encontrado</strong>
+    <span>Altere os filtros ou cadastre um novo núcleo.</span>
+  </div>
+
+  <section class="nucleos-grade grade-nucleos-gerenciamento" id="listaNucleos"></section>
+</main>
+
+<!-- Detalhes / administração do núcleo -->
+<aside
+  class="offcanvas offcanvas-end painel-gerenciamento painel-nucleo"
+  tabindex="-1"
+  id="painelNucleo"
+  aria-labelledby="tituloPainelNucleo"
+>
+  <div class="offcanvas-header">
+    <div>
+      <span class="gerenciamento-eyebrow" id="siglaPainelNucleo">Núcleo</span>
+      <h2 class="offcanvas-title" id="tituloPainelNucleo">Detalhes do núcleo</h2>
+      <p class="gerenciamento-email" id="emailPainelNucleo"></p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Fechar"
+    ></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div id="mensagemNucleo" class="mensagem-gerenciamento" hidden></div>
+
+    <section class="gerenciamento-secao">
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Informações</h3>
+          <p>Dados institucionais do setor.</p>
+        </div>
+
+        <span id="badgeSituacaoNucleo" class="badge badge-cinza"></span>
+      </div>
+
+      <dl class="nucleo-detalhes">
+        <div>
+          <dt>Sigla</dt>
+          <dd id="detalheSiglaNucleo">—</dd>
+        </div>
+
+        <div>
+          <dt>E-mail</dt>
+          <dd id="detalheEmailNucleo">—</dd>
+        </div>
+
+        <div class="nucleo-detalhe-largo">
+          <dt>Descrição</dt>
+          <dd id="detalheDescricaoNucleo">Sem descrição cadastrada.</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn-secundario btn-largura-total" id="btnEditarNucleo" hidden>
+        <i class="bi bi-pencil"></i>
+        Editar informações
+      </button>
+    </section>
+
+    <section class="gerenciamento-secao">
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Estrutura da equipe</h3>
+          <p>Chefias e composição atual.</p>
+        </div>
+      </div>
+
+      <div class="estrutura-resumo" id="estruturaResumoNucleo"></div>
+
+      <div class="acoes-estrutura">
+        <button type="button" class="btn-primario" id="btnAbrirEquipeNucleo">
+          <i class="bi bi-people"></i>
+          <span id="rotuloAbrirEquipe">Ver equipe</span>
+        </button>
+
+        <a class="btn-secundario" id="linkServidoresNucleo" href="<%= url('/servidores') %>">
+          <i class="bi bi-person-lines-fill"></i>
+          Ver servidores
+        </a>
+      </div>
+    </section>
+
+    <section class="gerenciamento-secao gerenciamento-secao-perigo" id="secaoSituacaoNucleo" hidden>
+      <div>
+        <h3>Situação do núcleo</h3>
+        <p id="textoSituacaoNucleo"></p>
+      </div>
+
+      <button type="button" class="btn-perigo" id="btnAlternarSituacaoNucleo"></button>
+    </section>
+  </div>
+
+  <div class="offcanvas-footer gerenciamento-rodape">
+    <button type="button" class="btn-secundario" data-bs-dismiss="offcanvas">
+      Fechar
+    </button>
+  </div>
+</aside>
+
+<!-- Gestão / consulta de equipe -->
+<aside
+  class="offcanvas offcanvas-end painel-gerenciamento painel-equipe"
+  tabindex="-1"
+  id="painelEquipeNucleo"
+  aria-labelledby="tituloEquipeNucleo"
+>
+  <div class="offcanvas-header">
+    <div>
+      <span class="gerenciamento-eyebrow" id="siglaEquipeNucleo">Núcleo</span>
+      <h2 class="offcanvas-title" id="tituloEquipeNucleo">Equipe</h2>
+      <p class="gerenciamento-email" id="descricaoEquipeNucleo"></p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Fechar"
+    ></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div id="mensagemEquipe" class="mensagem-gerenciamento" hidden></div>
+
+    <section class="gerenciamento-secao">
+      <div class="gerenciamento-secao-cabecalho">
+        <div>
+          <h3>Composição da equipe</h3>
+          <p id="textoModoEquipe">Servidores vinculados ao núcleo.</p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-primario btn-compacto"
+          id="btnVincularServidor"
+          hidden
+        >
+          <i class="bi bi-person-plus"></i>
+          Vincular servidor
+        </button>
+      </div>
+
+      <div id="listaEquipe" class="lista-equipe-gerenciamento"></div>
+    </section>
+
+    <section class="gerenciamento-secao">
+      <div class="bloco-regra">
+        <i class="bi bi-shield-check"></i>
+        <div>
+          <strong>Estrutura protegida</strong>
+          <p>
+            Titularidade e suplência respeitam as regras de unicidade.
+            O titular não pode ser removido ou rebaixado diretamente.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="offcanvas-footer gerenciamento-rodape">
+    <button type="button" class="btn-secundario" data-bs-dismiss="offcanvas">
+      Fechar
+    </button>
+  </div>
+</aside>
+
+<!-- Criar / editar núcleo -->
+<dialog id="modalNucleo" class="dialogo-novo dialogo-nucleo">
+  <form id="formNucleo">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow" id="eyebrowModalNucleo">Cadastro</span>
+        <h2 id="tituloModalNucleo">Novo núcleo</h2>
+        <p id="textoModalNucleo">Cadastre um novo setor do Arquivo.</p>
+      </div>
+
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharModalNucleo" aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="form-grade">
+      <label class="campo-form">
+        <span>Sigla</span>
+        <input type="text" id="nucleoSigla" required maxlength="50">
+      </label>
+
+      <label class="campo-form">
+        <span>E-mail</span>
+        <input type="email" id="nucleoEmail" required maxlength="100">
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>Nome</span>
+        <input type="text" id="nucleoNome" required maxlength="100">
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>Descrição</span>
+        <textarea id="nucleoDescricao" rows="4" maxlength="1000"
+          placeholder="Responsabilidades, temas ou problemas associados ao núcleo."></textarea>
+      </label>
+    </div>
+
+    <p class="erro-form" id="erroFormNucleo" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" class="btn-secundario" id="btnCancelarModalNucleo">
+        Cancelar
+      </button>
+
+      <button type="submit" class="btn-primario" id="btnSalvarNucleo">
+        Salvar núcleo
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Vincular servidor -->
+<dialog id="modalVincularServidor" class="dialogo-novo dialogo-nucleo">
+  <form id="formVincularServidor">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow">Equipe</span>
+        <h2>Vincular servidor</h2>
+        <p id="textoModalVinculo">Adicione um servidor ao núcleo.</p>
+      </div>
+
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharModalVinculo" aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="form-grade">
+      <label class="campo-form campo-form-largo">
+        <span>Servidor</span>
+        <select id="vincularServidorId" required></select>
+      </label>
+
+      <label class="campo-form campo-form-largo">
+        <span>Papel</span>
+        <select id="vincularPapel" required>
+          <option value="atendente">Atendente</option>
+          <option value="suplente">Suplente</option>
+          <option value="titular">Titular</option>
+        </select>
+        <small id="ajudaVincularPapel"></small>
+      </label>
+    </div>
+
+    <p class="erro-form" id="erroFormVinculo" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" class="btn-secundario" id="btnCancelarModalVinculo">
+        Cancelar
+      </button>
+
+      <button type="submit" class="btn-primario">
+        Vincular
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Transferir titularidade -->
+<dialog id="modalTransferirTitularidade" class="dialogo-novo dialogo-nucleo">
+  <form id="formTransferirTitularidade">
+    <div class="dialogo-cabecalho">
+      <div>
+        <span class="gerenciamento-eyebrow">Titularidade</span>
+        <h2>Transferir titularidade</h2>
+        <p id="textoModalTransferencia"></p>
+      </div>
+
+      <button type="button" class="btn-fechar-dialogo" id="btnFecharModalTransferencia" aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <label class="campo-form">
+      <span>Novo titular</span>
+      <select id="novoTitularServidorId" required></select>
+      <small>O titular atual será convertido para atendente na mesma transação.</small>
+    </label>
+
+    <p class="erro-form" id="erroFormTransferencia" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" class="btn-secundario" id="btnCancelarModalTransferencia">
+        Cancelar
+      </button>
+
+      <button type="submit" class="btn-primario">
+        <i class="bi bi-arrow-left-right"></i>
+        Transferir
+      </button>
+    </div>
+  </form>
+</dialog>

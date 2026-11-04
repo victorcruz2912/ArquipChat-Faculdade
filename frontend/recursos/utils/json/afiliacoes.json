@@ -1,0 +1,37 @@
+{
+    "secretarias": [
+      { "sigla": "SEGES",  "nome": "Secretaria Municipal de Gestão Pública" },
+      { "sigla": "CGM",    "nome": "Controladoria Geral do Município" },
+      { "sigla": "PGM",    "nome": "Procuradoria Geral do Município" },
+      { "sigla": "SEHAB",  "nome": "Secretaria Municipal de Habitação" },
+      { "sigla": "SF",     "nome": "Secretaria Municipal da Fazenda" },
+      { "sigla": "SGM",    "nome": "Secretaria de Governo Municipal" },
+      { "sigla": "SIURB",  "nome": "Secretaria Municipal de Infraestrutura Urbana" },
+      { "sigla": "SMADS",  "nome": "Secretaria Municipal de Assistência e Desenvolvimento Social" },
+      { "sigla": "SMC",    "nome": "Secretaria Municipal de Cultura" },
+      { "sigla": "SMDET",  "nome": "Secretaria Municipal de Desenvolvimento Econômico, Trabalho e Turismo" },
+      { "sigla": "SMDHC",  "nome": "Secretaria Municipal de Direitos Humanos e Cidadania" },
+      { "sigla": "SME",    "nome": "Secretaria Municipal de Educação" },
+      { "sigla": "SMIT",   "nome": "Secretaria Municipal de Inovação e Tecnologia" },
+      { "sigla": "SMJ",    "nome": "Secretaria Municipal de Justiça" },
+      { "sigla": "SMPED",  "nome": "Secretaria Municipal da Pessoa com Deficiência" },
+      { "sigla": "SMS",    "nome": "Secretaria Municipal da Saúde" },
+      { "sigla": "SMSU",   "nome": "Secretaria Municipal de Segurança Urbana" },
+      { "sigla": "SMSUB",  "nome": "Secretaria Municipal das Subprefeituras" },
+      { "sigla": "SMUL",   "nome": "Secretaria Municipal de Urbanismo e Licenciamento" },
+      { "sigla": "SEME",   "nome": "Secretaria Municipal de Esportes e Lazer" },
+      { "sigla": "SVMA",   "nome": "Secretaria do Verde e Meio Ambiente" },
+      { "sigla": "SMRI",   "nome": "Secretaria de Relações Internacionais" }
+    ],
+    "orgaos": [
+      { "sigla": "CET",         "nome": "Companhia de Engenharia de Tráfego" },
+      { "sigla": "COHAB-SP",    "nome": "Companhia Metropolitana de Habitação de São Paulo" },
+      { "sigla": "FPETC",       "nome": "Fundação Paulistana de Educação, Tecnologia e Cultura" },
+      { "sigla": "HSPM",        "nome": "Hospital do Servidor Público Municipal" },
+      { "sigla": "IPREM",       "nome": "Instituto de Previdência Municipal de São Paulo" },
+      { "sigla": "PRODAM",      "nome": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo" },
+      { "sigla": "SPOBRAS",     "nome": "São Paulo Obras" },
+      { "sigla": "SPTRANS",     "nome": "São Paulo Transporte" },
+      { "sigla": "SPURBANISMO", "nome": "São Paulo Urbanismo" }
+    ]
+  }

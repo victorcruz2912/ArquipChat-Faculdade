@@ -1,0 +1,56 @@
+<aside class="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-marca">
+      <img class="sidebar-brasao" src="<%= url('/recursos/imagens/logos/logo-arquip.png') %>" alt="Logo do Arquivo Público"
+        onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'bi bi-bank2 sidebar-brasao-fallback'}))">
+      <span class="sidebar-marca-texto">Arquip<span class="texto-chat">Chat</span></span>
+    </div>
+    <a href="<%= url('/novoAtendimento') %>" class="sidebar-fila" data-sidebar-rota title="Criar novo atendimento">
+      <i class="bi bi-plus-circle" aria-hidden="true"></i><span>Novo atendimento</span>
+    </a>
+    <div class="sidebar-rolagem">
+      <div class="sidebar-titulo">ACOMPANHAR</div>
+      <nav class="sidebar-menu" aria-label="Meus atendimentos">
+        <a href="<%= url('/homeUsuario') %>" class="sidebar-link" data-sidebar-rota title="Todos os atendimentos"><i class="bi bi-inbox" aria-hidden="true"></i><span>Meus atendimentos</span></a>
+        <a href="<%= url('/homeUsuario') %>?visao=andamento" class="sidebar-link" data-sidebar-rota title="Atendimentos em andamento"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Em andamento</span></a>
+        <a href="<%= url('/homeUsuario') %>?visao=encerrado" class="sidebar-link" data-sidebar-rota title="Atendimentos encerrados"><i class="bi bi-archive" aria-hidden="true"></i><span>Encerrados</span></a>
+      </nav>
+      <div class="sidebar-titulo">COLABORAÇÃO</div>
+      <nav class="sidebar-menu" aria-label="Acompanhamento colaborativo">
+        <span class="sidebar-link sidebar-link-planejado" title="Lista de chamados que você aceitou acompanhar; será criada em uma próxima etapa">
+          <i class="bi bi-eye" aria-hidden="true"></i><span>Acompanhando <small>Em breve</small></span>
+        </span>
+        <button type="button" class="sidebar-link sidebar-acao" data-sidebar-notificacoes title="Consultar convites na central de notificações"><i class="bi bi-envelope-check" aria-hidden="true"></i><span>Convites recebidos</span></button>
+      </nav>
+      <div class="sidebar-titulo">CONTA</div>
+      <div class="sidebar-menu" aria-label="Conta">
+        <span class="sidebar-link sidebar-link-planejado" title="Perfil e preferências serão disponibilizados em uma etapa futura"><i class="bi bi-person-gear" aria-hidden="true"></i><span>Minha conta <small>Em breve</small></span></span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-link sidebar-acao" data-sidebar-notificacoes title="Abrir notificações">
+        <i class="bi bi-bell" aria-hidden="true"></i><span>Notificações</span>
+      </button>
+      <button type="button" class="sidebar-link sidebar-acao" data-sidebar-ajuda title="Ajuda e orientações">
+        <i class="bi bi-question-circle" aria-hidden="true"></i><span>Ajuda e orientações</span>
+      </button>
+      <button type="button" class="sidebar-recolher" id="toggleSidebar" title="Recolher menu" aria-label="Recolher menu">
+        <i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>
+      </button>
+    </div>
+    <dialog class="sidebar-ajuda-dialog" id="sidebarAjudaDialog" aria-labelledby="sidebarAjudaTitulo">
+      <div class="sidebar-ajuda-cabecalho">
+        <h2 id="sidebarAjudaTitulo">Como funciona o ArquipChat?</h2>
+        <button type="button" class="sidebar-ajuda-fechar" data-sidebar-fechar-ajuda aria-label="Fechar ajuda"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <p>Abra um atendimento, acompanhe o andamento na sua página inicial e consulte a conversa sempre que precisar.</p>
+      <dl>
+        <dt>Em análise</dt><dd>O chamado aguarda encaminhamento.</dd>
+        <dt>Em atendimento</dt><dd>Um servidor está responsável pelo caso.</dd>
+        <dt>Respondido</dt><dd>Há uma resposta registrada no atendimento.</dd>
+        <dt>Pendente</dt><dd>O atendimento aguarda providências para prosseguir.</dd>
+        <dt>Encerrado</dt><dd>O atendimento foi concluído.</dd>
+      </dl>
+      <p>Convites para acompanhar chamados aparecem na central de notificações. Ao aceitar, você pode visualizar o atendimento, sem ganhar permissão de resposta.</p>
+    </dialog>
+  </aside>
+  

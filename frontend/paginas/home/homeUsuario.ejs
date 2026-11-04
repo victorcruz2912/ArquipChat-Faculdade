@@ -1,0 +1,89 @@
+<main class="conteudo painel-cidadao">
+  <div class="home-layout">
+
+    <!-- COLUNA ESQUERDA: conteúdo principal -->
+    <div class="home-principal">
+      <header class="cabecalho painel-cabecalho">
+        <div>
+          <h1>Meus Atendimentos</h1>
+          <p>Consulte suas solicitações, acompanhe o status e continue as conversas.</p>
+        </div>
+      </header>
+
+      <section class="resumo" id="resumoTickets" aria-label="Resumo dos atendimentos"></section>
+
+      <section class="painel-tickets" aria-label="Lista de atendimentos" aria-live="polite">
+        <div class="painel-filtros">
+          <div class="chips" role="group" aria-label="Filtrar por ciclo de vida">
+            <button type="button" class="chip" data-ciclo="novo" aria-pressed="false">Novos</button>
+            <button type="button" class="chip" data-ciclo="atribuido" aria-pressed="false">Atribuídos</button>
+            <button type="button" class="chip" data-ciclo="abandonado" aria-pressed="false">Parados</button>
+          </div>
+        </div>
+
+        <div class="tabela-rolagem">
+          <!-- roles explícitos: no modo card as linhas viram display:block,
+               e alguns navegadores descartam a semântica de tabela nesse caso -->
+          <table class="tabela-tickets" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th class="col-id" role="columnheader">ID</th>
+                <th class="col-titulo" role="columnheader">Título</th>
+                <th class="col-assunto" role="columnheader">Assunto</th>
+                <th class="col-requerente" role="columnheader">Requerente</th>
+                <th class="col-atendente" role="columnheader">Atendente</th>
+                <th class="col-status" role="columnheader">Status</th>
+                <th class="col-data" role="columnheader">Data</th>
+                <th class="col-acoes" role="columnheader">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="listaTickets" role="rowgroup"></tbody>
+          </table>
+        </div>
+
+        <p id="estadoCarregando" class="estado">Carregando atendimentos…</p>
+        <p id="estadoVazio" class="estado" hidden>Você ainda não tem atendimentos.</p>
+      </section>
+    </div>
+    <!-- /home-principal (antes não era fechada e a esteira ficava dentro dela) -->
+
+    <!-- COLUNA DIREITA: fila de análise -->
+    <aside class="fila-analise">
+      <div class="fila-esteira" aria-hidden="true"></div>
+      <div class="fila-conteudo">
+        <header class="fila-cabecalho">
+          <h2>Em análise</h2>
+          <span class="fila-legenda" id="filaLegenda">Aguardando triagem</span>
+        </header>
+        <div class="fila-cards" id="filaCards"></div>
+        <p class="fila-vazia" id="filaVazia" hidden>Nenhum atendimento em análise.</p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<!-- Modal: novo atendimento (fora do grid) -->
+<dialog id="modalNovo" class="dialogo-novo" data-legado-novo-ticket hidden>
+  <form id="formNovoTicket">
+    <h2>Novo Atendimento</h2>
+
+    <label for="tituloTicket">Título</label>
+    <input type="text" id="tituloTicket" required minlength="3" maxlength="100" placeholder="Resuma o assunto">
+
+    <label for="assuntoTicket">Assunto</label>
+    <select id="assuntoTicket" required>
+      <option value="">Selecione o assunto…</option>
+    </select>
+
+    <label for="descricaoTicket">Descrição</label>
+    <textarea id="descricaoTicket" required rows="5" maxlength="5000" placeholder="Descreva sua solicitação"></textarea>
+
+    <p class="erro-form" id="erroNovoTicket" role="alert"></p>
+
+    <div class="acoes-modal">
+      <button type="button" id="btnCancelarNovo" class="btn-secundario">Cancelar</button>
+      <button type="submit" class="btn-primario">Criar Atendimento</button>
+    </div>
+  </form>
+</dialog>

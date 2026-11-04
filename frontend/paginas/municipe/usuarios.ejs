@@ -1,0 +1,24 @@
+<main class="conteudo">
+    <header class="cabecalho">
+      <h1>Usuários</h1>
+      <p>Consulte os usuários cadastrados no sistema.</p>
+    </header>
+  
+    <section class="painel-tickets" aria-label="Lista de usuários" aria-live="polite">
+      <table class="tabela-tickets">
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Nível</th>
+            <th>Cadastro</th>
+          </tr>
+        </thead>
+        <tbody id="listaUsuarios"></tbody>
+      </table>
+      <p id="estadoCarregando" class="estado">Carregando usuários…</p>
+      <p id="estadoVazio" class="estado" hidden>Nenhum usuário encontrado.</p>
+    </section>
+  </main>
+  
