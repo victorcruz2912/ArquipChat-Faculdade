@@ -25,8 +25,27 @@ import { RAIZ_FRONTEND } from '../config/caminhos.js';
 
 const app = express();
 
-// ── Middlewares base ────────────────────────────────────────
-app.use(cors({ origin: '*' })); // TODO (Meta 9): restringir às origens reais
+// Não divulgar o cabeçalho X-Powered-By
+app.disable('x-powered-by');
+
+// Origens autorizadas para CORS
+const origensPermitidas = new Set(
+  (process.env.CORS_ALLOWED_ORIGINS ?? '')
+    .split(',')
+    .map((origem) => origem.trim())
+    .filter(Boolean)
+);
+
+app.use(cors({
+  origin: (origem, callback) => {
+    if (!origem || origensPermitidas.has(origem)) {
+      return callback(null, true);
+    }
+
+    return callback(null, false);
+  }
+}));
+
 app.use(express.json({ limit: '10kb' }));
 
 // ── EJS + layout ────────────────────────────────────────────
