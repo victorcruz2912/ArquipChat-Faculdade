@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import ejs from 'ejs';
 
-const raiz = resolve(fileURLToPath(new URL('../..', import.meta.url)));
+const raiz = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const arquivos = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((item) => {
   const arquivo = join(dir, item.name);
   return item.isDirectory() ? arquivos(arquivo) : item.isFile() ? [arquivo] : [];
