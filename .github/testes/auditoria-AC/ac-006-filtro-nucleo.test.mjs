@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { validarFiltroNucleo } from '../../../backend/validators/FiltroNucleoValidator';
+import { validarFiltroNucleo } from '../../../backend/dist/validators/FiltroNucleoValidator.js';
 
 test('AC-006: ausência de filtro é permitida', () => {
   assert.deepEqual(validarFiltroNucleo(undefined), { valido: true, nucleoId: null });
