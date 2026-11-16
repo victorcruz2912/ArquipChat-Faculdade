@@ -23,7 +23,7 @@ jobs:
         env:
           POSTGRES_DB: arquip_ci
           POSTGRES_USER: arquip_ci
-          POSTGRES_PASSWORD: senha_ci_descartavel
+          POSTGRES_PASSWORD: ${{ secrets.ARQUIP_CI_PG_PASSWORD }}
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U arquip_ci -d arquip_ci"
@@ -32,7 +32,7 @@ jobs:
           --health-retries 10
     env:
       NODE_ENV: test
-      DATABASE_URL: postgresql://arquip_ci:senha_ci_descartavel@127.0.0.1:5432/arquip_ci?schema=public
+      DATABASE_URL: "postgresql://arquip_ci:${{ secrets.ARQUIP_CI_PG_PASSWORD }}@127.0.0.1:5432/arquip_ci?schema=public"
       ARQUIP_TEST_DATABASE: arquip_ci
       ARQUIP_TEST_BASE_URL: http://127.0.0.1:3000
       JWT_SECRET: segredo_so_para_testes_github_actions

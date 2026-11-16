@@ -27,7 +27,7 @@ jobs:
         env:
           POSTGRES_DB: arquip_build
           POSTGRES_USER: arquip_build
-          POSTGRES_PASSWORD: senha_build_descartavel
+          POSTGRES_PASSWORD: ${{ secrets.ARQUIP_BUILD_PG_PASSWORD }}
         ports:
           - 5432:5432
         options: >-
@@ -37,7 +37,7 @@ jobs:
           --health-retries 10
 
     env:
-      DATABASE_URL: postgresql://arquip_build:senha_build_descartavel@127.0.0.1:5432/arquip_build?schema=public
+      DATABASE_URL: "postgresql://arquip_build:${{ secrets.ARQUIP_BUILD_PG_PASSWORD }}@127.0.0.1:5432/arquip_build?schema=public"
       NODE_ENV: test
       JWT_SECRET: chave_exclusiva_de_build_sem_uso_em_producao
       ADMIN_EMAIL: admin-build@exemplo.local
