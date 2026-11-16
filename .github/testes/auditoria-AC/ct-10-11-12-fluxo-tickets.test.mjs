@@ -115,7 +115,7 @@ before(async () => {
   assuntoId = rows[0].assuntoId;
   nucleoId = rows[0].nucleoId;
 
-  solicitante = await criarCidadao('Pessoa QA — ciclo de vida de tickets');
+  solicitante = await criarCidadao('Pessoa Qa Testes');
   servidorA = await loginServidor(EMAIL_SERVIDOR_A);
   servidorB = await loginServidor(EMAIL_SERVIDOR_B);
   assert.notEqual(servidorA.id, servidorB.id, 'CT-11 requer dois servidores diferentes');
